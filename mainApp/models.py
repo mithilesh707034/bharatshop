@@ -16,6 +16,7 @@ class Supercategory(models.Model):
     name = models.CharField(max_length=200, unique=True)
     slug = models.SlugField(max_length=200, unique=True)
     image = models.URLField(max_length=1024)
+    
     def __str__(self):
         return self.name
     
@@ -25,8 +26,13 @@ class Maincategory(models.Model):
     name = models.CharField(max_length=200, unique=True)
     slug = models.SlugField(max_length=200, unique=True)
     image = models.URLField(max_length=1024)
+    banner1 = models.URLField(max_length=1024,default='')
+    banner2 = models.URLField(max_length=1024,default='')
+    banner3 = models.URLField(max_length=1024,default='')
+    banner4 = models.URLField(max_length=1024,default='')
     title=models.CharField(max_length=100,default='',null=True,blank=True)
     description=models.TextField(default='',null=True,blank=True)
+    banner = models.URLField(max_length=1024,default='')
 
     def __str__(self):
         return self.name
@@ -131,7 +137,7 @@ class Blog(models.Model):
     slug=models.CharField(max_length=200)
     description=HTMLField(default='')
     meta_description=models.TextField(default='',null=True,blank=True)
-    views=models.IntegerField()
+    views=models.IntegerField(default=0)
     date=models.DateTimeField(auto_now_add=True)
     def __str__(self):
         return self.title
@@ -186,3 +192,39 @@ class Order(models.Model):
 
     def __str__(self):
         return f"Order {self.id} - {self.buyer}"
+
+
+
+class Enquiry(models.Model):
+    id = models.AutoField(primary_key=True)
+    product = models.ForeignKey(Product, on_delete=models.SET_DEFAULT, default=None)
+    name = models.CharField(max_length=200)
+    phone = models.CharField(max_length=10)
+    email = models.EmailField()
+    address = models.TextField()
+    city = models.CharField(max_length=100)
+    state = models.CharField(max_length=100)
+    pincode = models.CharField(max_length=6)
+    date = models.DateTimeField(auto_now=True)
+
+    def __str__(self):
+        return f"{self.name} - {self.phone}"
+
+
+
+class Gallery(models.Model):
+    id = models.AutoField(primary_key=True)
+    image = models.URLField(max_length=1024)
+    url=models.URLField(max_length=1024,default='')
+
+
+class Contact(models.Model):
+    id = models.AutoField(primary_key=True)
+    name = models.CharField(max_length=200)
+    phone = models.CharField(max_length=10)
+    email = models.EmailField()
+    message = models.TextField()
+    date = models.DateTimeField(auto_now=True)
+
+    def __str__(self):
+        return f"{self.name} - {self.phone}"

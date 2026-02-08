@@ -1,26 +1,11 @@
-{%extends 'superadmin/index.html'%}
+{%extends 'backend/index.html'%}
 {%load static%}
 {%block body%}
 <!-- ============================================================== -->
 <div class="main-contentw-100">
     <div class="">
         <div class="container-fluid">
-            
             <div class="row">
-                
-                <div class="col-lg-4 ">
-                    <div class="dropdown">
-                        <button class="btn btn-secondary dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
-                          Select Seller
-                        </button>
-                        <ul class="dropdown-menu">
-                            <li><a class="dropdown-item" href="/admin-commission-history/all">All Seller</a></li>
-                            {%for item in seller%}
-                          <li><a class="dropdown-item" href="/admin-commission-history/{{item.phone}}">{{item.name}}</a></li>
-                          {%endfor%}
-                        </ul>
-                      </div>
-                </div>
                 <div class="col-lg-12 mt-2">
                     <div class="card">
                         <div class="card-body">
@@ -34,7 +19,8 @@
                                             <th class="align-middle">Phone</th>
                                             <th class="align-middle">Email</th>
                                             <th class="align-middle">City</th>
-                                            <th class="align-middle">Interested</th>
+                                            <th class="align-middle">Product</th>
+                                            <th class="align-middle">Details</th>
                                             
                                         </tr>
                                     </thead>
@@ -59,11 +45,12 @@
                                                 {{item.city}}
                                             </td> 
                                             <td>
-                                                {{item.interested}}
+                                                {{item.product.name}}
                                             </td>
-
-                                           
-                                            
+                                            <td>
+                                                <a href="/enquiry-details/{{item.id}}" class="btn btn-outline-primary btn-sm"><i class="fa fa-info-circle" aria-hidden="true"></i>
+                                                </a>
+                                            </td>
                                         </tr>
                                         {%endfor%}
                                         

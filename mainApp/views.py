@@ -10,7 +10,7 @@ from django.contrib.auth.models import User
 from django.contrib.auth.hashers import make_password
 from django.contrib import messages
 from django.db.models import Q
-
+import os
 
 
 # Create your views here.
@@ -19,58 +19,79 @@ def home_page(request):
     maincategories=Maincategory.objects.all()
     categories=Category.objects.all()
     subcategories=Subcategory.objects.all()
+    filteredProduct=Product.objects.all().order_by('id').reverse()[:12]
+    brands=Brand.objects.all()
     slider=Slider.objects.all()
     products=Product.objects.all().order_by('id').reverse()[:6]
-    try:
-       brands_we_love=Product.objects.filter(offers=Supercategory.objects.get(slug="brands-we-love"))
-    except:
-       pass
+    blogs=Blog.objects.all().order_by('-id')[:3]
+    gallery=Gallery.objects.all().order_by('-id')[:10]
     context = {
         'supercategories': supercategories,'maincategories': maincategories, 'categories': categories, 'subcategories': subcategories,
-        'products': products,'brands_we_love':brands_we_love,'slider':slider
+        'products': products,'slider':slider,'filteredProduct':filteredProduct,'blogs':blogs,'brands':brands,'gallery':gallery
     }
     return render(request,'front/index.html',context)
 
 
+
+
 def category_by_maincategory(request, ops):
     try:
-        # Fetch the maincategory or return a 404 if not found
-        maincategory = get_object_or_404(Maincategory, slug=ops)
-        
-        # Fetch categories associated with the maincategory
-        data = Category.objects.filter(maincategory=maincategory)
-        
-        product=Product.objects.filter(maincategory=maincategory)
+        maincategories = Maincategory.objects.all()
+        brands = Brand.objects.all()
+        colors = Color.objects.all()
+        sizes = Size.objects.all()
+        filteredProduct=Product.objects.all().order_by('id').reverse()[:12]
+        maincategory=None
+
+        categories = None  # Default if 'all' is selected
+
+        if ops == 'all':
+            products = Product.objects.all()
+        else:
+            maincategory = get_object_or_404(Maincategory, slug=ops)
+            products = Product.objects.filter(maincategory=maincategory)
+            categories = Category.objects.filter(maincategory=maincategory)
+
         # Pagination
-        paginator = Paginator(product, 100)
+        paginator = Paginator(products, 100)
         page_number = request.GET.get('page')
         page_posts = paginator.get_page(page_number)
         current_page = page_posts.number
         total_pages = paginator.num_pages
         page_range = range(max(current_page - 2, 1), min(current_page + 3, total_pages + 1))
-        # Render the template with the data
-        return render(request, 'front/categories.html', {
-            'data': data,
+
+        return render(request, 'front/products.html', {
             'page_posts': page_posts,
-            'page_range': page_range
-            })
-    
+            'page_range': page_range,
+            'maincategories': maincategories,
+            'categories': categories,
+            'brands': brands,
+            'colors': colors,
+            'sizes': sizes,
+            'maincategory':maincategory,
+            'filteredProduct':filteredProduct,
+            'ops':maincategory,
+        })
+
     except Exception as e:
-        # Log the error and return a user-friendly error page
-        # (You can customize this based on your application's needs)
         return render(request, 'front/error.html', {'error_message': str(e)})
 
 
-
 def subcategory_by_category(request, mcat,cat):
+    maincategories = Maincategory.objects.all()
+    categories = Category.objects.all()
+    brands = Brand.objects.all()
+    colors = Color.objects.all()
+    sizes = Size.objects.all()
+    category=''
+    filteredProduct=Product.objects.all().order_by('id').reverse()[:12]
     try:
         # Fetch the maincategory or return a 404 if not found
         maincategory = get_object_or_404(Maincategory, slug=mcat)
+        categories = Category.objects.filter(maincategory=maincategory)
         category = get_object_or_404(Category,maincategory=maincategory, slug=cat)
         
-        # Fetch categories associated with the maincategory
-        data = Subcategory.objects.filter(category=category)
-        
+        # Get the products for the selected maincategory and category
         product=Product.objects.filter(maincategory=maincategory, category=category)
         # Pagination
         paginator = Paginator(product, 100)
@@ -80,10 +101,17 @@ def subcategory_by_category(request, mcat,cat):
         total_pages = paginator.num_pages
         page_range = range(max(current_page - 2, 1), min(current_page + 3, total_pages + 1))
         # Render the template with the data
-        return render(request, 'front/subcategories.html', {
-            'data': data,
+        return render(request, 'front/products.html', {
             'page_posts': page_posts,
-            'page_range': page_range
+            'page_range': page_range,
+            'maincategories': maincategories,
+            'categories': categories,
+            'brands': brands,
+            'colors': colors,
+            'sizes': sizes,
+            'maincategory':maincategory,
+            'filteredProduct':filteredProduct,
+            'ops':category,
             })
     
     except Exception as e:
@@ -93,42 +121,36 @@ def subcategory_by_category(request, mcat,cat):
 
 
 
-def offers_page(request, cat):
+def web_filter(request):
     maincategories = Maincategory.objects.all()
     categories = Category.objects.all()
     subcategories = Subcategory.objects.all()
     brands = Brand.objects.all()
     size = Size.objects.all()
     color = Color.objects.all()
-
-    # Filtering logic
-    try:
-        if cat == "all":
-            data = Product.objects.filter(offers__isnull=False)
-        else:
-            supercategory = Supercategory.objects.get(slug=cat)
-            data = Product.objects.filter(offers=supercategory)
-    except Supercategory.DoesNotExist:
-        data = Product.objects.none()  # Return an empty queryset
-
+    filteredProduct=Product.objects.all().order_by('id').reverse()[:6]
+    data=Product.objects.all()
 
     # Apply filters based on selected checkboxes
-    selected_maincategories = request.GET.getlist('maincategory[]')
+    selected_maincategories = request.GET.get('maincategory')
     selected_categories = request.GET.getlist('category[]')
     selected_subcategories = request.GET.getlist('subcategory[]')
     selected_brands = request.GET.getlist('brand[]')
     selected_colors = request.GET.getlist('color[]')
     selected_size = request.GET.get('size')
+    selected_rating = request.GET.get('rating')
+    selected_min_price = request.GET.get('min_price')
+    selected_max_price = request.GET.get('max_price')
 
     # Validate and filter only numeric values
-    selected_maincategories = [mc for mc in selected_maincategories if mc.isdigit()]
     selected_categories = [cat for cat in selected_categories if cat.isdigit()]
     selected_subcategories = [sub for sub in selected_subcategories if sub.isdigit()]
     selected_brands = [brand for brand in selected_brands if brand.isdigit()]
     
 
     if selected_maincategories:
-        data = data.filter(maincategory__id__in=selected_maincategories)
+        categories = Category.objects.filter(maincategory=Maincategory.objects.get(id=selected_maincategories))
+        data = data.filter(maincategory__id=selected_maincategories)
     if selected_categories:
         data = data.filter(category__id__in=selected_categories)
     if selected_subcategories:
@@ -139,9 +161,28 @@ def offers_page(request, cat):
         data = data.filter(color__in=selected_colors)
     if selected_size:
         data = data.filter(size=selected_size)
+    if selected_rating:
+        data = data.filter(reviews__gte=selected_rating)
+    try:
+        if selected_min_price and selected_max_price:
+            min_price = float(selected_min_price)
+            max_price = float(selected_max_price)
+            data = data.filter(price__gte=min_price, price__lte=max_price)
+        elif selected_min_price:
+            min_price = float(selected_min_price)
+            data = data.filter(price__gte=min_price)
+        elif selected_max_price:
+            max_price = float(selected_max_price)
+            data = data.filter(price__lte=max_price)
+    except ValueError:
+        # Handle invalid price values (e.g., non-numeric input)
+        messages.error(request, "Invalid price range. Please enter valid numbers.")
+        data = Product.objects.none()  # Return an empty queryset if invalid
+
+
 
     # Pagination
-    paginator = Paginator(data, 100)
+    paginator = Paginator(data, 30)
     page_number = request.GET.get('page')
     page_posts = paginator.get_page(page_number)
     current_page = page_posts.number
@@ -155,20 +196,23 @@ def offers_page(request, cat):
         'categories': categories,
         'subcategories': subcategories,
         'brands': brands,
-        'size': size,
-        'color': color,
+        'sizes': size,
+        'colors': color,
         'selected_maincategories': selected_maincategories, 
         'selected_categories': selected_categories,
         'selected_subcategories': selected_subcategories,
         'selected_brands': selected_brands, 
         'selected_colors':selected_colors,
         'selected_size':selected_size,
+        'selected_rating':selected_rating,
+        'filteredProduct':filteredProduct,
     })
 
 
 
 def category_page(request,cat):
     maincategories=Maincategory.objects.all()
+    print("Maincategory is :",maincategories)
     categories=Category.objects.all()
     subcategories=Subcategory.objects.all()
     brands=Brand.objects.all()
@@ -242,6 +286,11 @@ from django.db.models import Min
 from django.shortcuts import render, get_object_or_404
 
 def product_detail(request, name, id):
+    maincategories=Maincategory.objects.all()
+    categories=Category.objects.all()
+    subcategories=Subcategory.objects.all()
+    brands=Brand.objects.all()
+    filteredProduct=Product.objects.all().order_by('id').reverse()[:12]
     try:
         data = get_object_or_404(Product, id=id)
 
@@ -259,14 +308,21 @@ def product_detail(request, name, id):
     except:
         return render(request, 'front/error.html')
 
-    return render(request, 'front/product-detail.html', {
+    return render(request, 'front/product-details.html', {
         'data': data,
         'skuProductByColor': skuProductByColor,
         'skuProductBySize': skuProductBySize,
         'similarProduct': similarProduct,
-        'carts': request.session.get('cart', {})
+        'carts': request.session.get('cart', {}),
+        'maincategories': maincategories, 
+        'categories': categories, 
+        'subcategories': subcategories,
+        'filteredProduct': filteredProduct,
+        'brands': brands,
 
     })
+
+
 from django.shortcuts import get_object_or_404
 from django.http import JsonResponse
 
@@ -377,24 +433,134 @@ def checkout_page(request):
     return render(request,'front/checkout.html')
 
 def blog_page(request):
-    return render(request,'front/blog-grid.html')
+    maincategories = Maincategory.objects.all()
+    categories = Category.objects.all()
+    subcategories = Subcategory.objects.all()
+    brands = Brand.objects.all()
+    size = Size.objects.all()
+    color = Color.objects.all()
+    filteredProduct=Product.objects.all().order_by('id').reverse()[:12]
 
-def blog_details_page(request):
-    return render(request,'front/blog-detail.html')
+
+    blogs=Blog.objects.all()
+    paginator = Paginator(blogs, 100)
+    page_number = request.GET.get('page')
+    page_posts = paginator.get_page(page_number)
+    context = {
+        'page_posts': page_posts,
+        'page_range': range(max(page_posts.number - 2, 1), min(page_posts.number + 3, paginator.num_pages + 1)),
+        'total_pages': paginator.num_pages,
+        'maincategories': maincategories,
+        'categories': categories,
+        'subcategories': subcategories,
+        'brands': brands,
+        'size': size,
+        'color': color,
+        'filteredProduct': filteredProduct,
+    }
+
+    return render(request,'front/blog.html',context)
+
+
+def blog_details_page(request,ops):
+    maincategories = Maincategory.objects.all()
+    categories = Category.objects.all()
+    subcategories = Subcategory.objects.all()
+    brands = Brand.objects.all()
+    size = Size.objects.all()
+    color = Color.objects.all()
+    filteredProduct=Product.objects.all().order_by('id').reverse()[:12]
+
+    try:
+        data=Blog.objects.get(slug=ops)
+        blogs=Blog.objects.all().exclude(id=data.id).order_by('-id')[:10]
+    except:
+        return render(request,'front/error.html')
+    return render(request,'front/blog-details.html',{
+        'data':data,
+        'blogs':blogs,
+        'maincategories': maincategories,
+        'categories': categories,
+        'subcategories': subcategories,
+        'brands': brands,
+        'size': size,
+        'color': color,
+        'filteredProduct': filteredProduct
+        })
 
 def about_us(request):
-    return render(request,'front/about-us.html')
+    maincategories = Maincategory.objects.all()
+    categories = Category.objects.all()
+    subcategories = Subcategory.objects.all()
+    brands = Brand.objects.all()
+    size = Size.objects.all()
+    color = Color.objects.all()
+    filteredProduct=Product.objects.all().order_by('id').reverse()[:12]
+    return render(request,'front/about.html',{
+        'maincategories': maincategories,
+        'categories': categories,
+        'subcategories': subcategories,
+        'brands': brands,
+        'size': size,
+        'color': color,
+        'filteredProduct': filteredProduct,})
 
 def contact_page(request):
-    return render(request,'front/contact.html')
+    maincategories = Maincategory.objects.all()
+    categories = Category.objects.all()
+    subcategories = Subcategory.objects.all()
+    brands = Brand.objects.all()
+    size = Size.objects.all()
+    color = Color.objects.all()
+    filteredProduct=Product.objects.all().order_by('id').reverse()[:12]
+    msg=''
+    if request.method == "POST":
+        name = request.POST.get('name')
+        email = request.POST.get('email')
+        phone = request.POST.get('phone')
+        message = request.POST.get('message')
+        contact=Contact(name=name, email=email, phone=phone, message=message)
+        contact.save()
+        msg='Your message has been sent successfully. We will get back to you soon.'
+
+    return render(request,'front/contact.html',{'maincategories': maincategories,
+        'categories': categories,
+        'subcategories': subcategories,
+        'brands': brands,
+        'size': size,
+        'color': color,
+        'filteredProduct': filteredProduct,
+        'msg':msg})
+
+
 
 def faq(request):
-    return render(request,'front/faq.html')
+    maincategories = Maincategory.objects.all()
+    categories = Category.objects.all()
+    subcategories = Subcategory.objects.all()
+    brands = Brand.objects.all()
+    size = Size.objects.all()
+    color = Color.objects.all()
+    filteredProduct=Product.objects.all().order_by('id').reverse()[:12]
+    return render(request,'front/faq.html',{'maincategories': maincategories,
+        'categories': categories,
+        'subcategories': subcategories,
+        'brands': brands,
+        'size': size,
+        'color': color,
+        'filteredProduct': filteredProduct,})
 
 
 #User dashboard
 
 def login_page(request):
+    maincategories = Maincategory.objects.all()
+    categories = Category.objects.all()
+    subcategories = Subcategory.objects.all()
+    brands = Brand.objects.all()
+    size = Size.objects.all()
+    color = Color.objects.all()
+    filteredProduct=Product.objects.all().order_by('id').reverse()[:12]
     if request.method == "POST":
         username = request.POST.get("username")
         password = request.POST.get("password")
@@ -416,7 +582,13 @@ def login_page(request):
         else:
             messages.error(request, "Invalid username or password!")
 
-    return render(request, "front/login.html")
+    return render(request, "front/login.html",{'maincategories': maincategories,
+        'categories': categories,
+        'subcategories': subcategories,
+        'brands': brands,
+        'size': size,
+        'color': color,
+        'filteredProduct': filteredProduct,})
 
 
 
@@ -425,6 +597,13 @@ def logout_page(request):
     return redirect("/login")
 
 def register(request):
+    maincategories = Maincategory.objects.all()
+    categories = Category.objects.all()
+    subcategories = Subcategory.objects.all()
+    brands = Brand.objects.all()
+    size = Size.objects.all()
+    color = Color.objects.all()
+    filteredProduct=Product.objects.all().order_by('id').reverse()[:12]
     if request.method == "POST":
         # Get the form data
         name = request.POST.get('name')
@@ -469,7 +648,13 @@ def register(request):
 
           # Redirect to a page after successful login (e.g., home page)
     
-    return render(request, 'front/register.html')
+    return render(request, 'front/register.html',{'maincategories': maincategories,
+        'categories': categories,
+        'subcategories': subcategories,
+        'brands': brands,
+        'size': size,
+        'color': color,
+        'filteredProduct': filteredProduct,})
 
 
 
@@ -513,6 +698,7 @@ def search_product(request):
     brands = Brand.objects.all()
     size = Size.objects.all()
     color = Color.objects.all()
+    filteredProduct=Product.objects.all().order_by('id').reverse()[:12]
 
     query = request.GET.get('query', '').strip()  # Get the query from GET request
 
@@ -545,4 +731,83 @@ def search_product(request):
         'size': size,
         'color': color,
         'query': query,  # Pass the query to the template
+        'filteredProduct': filteredProduct,
     })
+
+
+from django.http import HttpResponse
+from django.template.loader import render_to_string
+
+def sitemap_page(request):
+    products = Product.objects.all().order_by('-id')
+    blogs = Blog.objects.all().order_by('-id')
+    xml_content = render_to_string('front/sitemap.xml', {'products': products,'blogs':blogs})
+    return HttpResponse(xml_content, content_type='application/xml')
+
+
+def robots_txt(request):
+    return render(request, 'front/robots.txt')
+
+
+
+from django.core.validators import validate_email
+from django.core.exceptions import ValidationError
+
+def add_enquiry(request):
+    if request.method == "POST":
+        productId = request.POST.get('productId')
+        print("Product Id :", productId)
+        name = request.POST.get('name', '').strip()
+        phone = request.POST.get('phone', '').strip()
+        email = request.POST.get('email', '').strip()
+        address = request.POST.get('address', '').strip()
+        pincode = request.POST.get('pincode', '').strip()
+        city = request.POST.get('city', '').strip()
+        state = request.POST.get('state', '').strip()
+        try:
+            product = Product.objects.get(id=productId)
+        except Product.DoesNotExist:
+            return HttpResponse("Invalid product.")
+        print(f"""
+            Product:{product}
+            Name,{name}
+            Phone,{phone}
+            Email, {email}
+            PinCode: {pincode}
+            Address, {address}
+            city, {city}
+            state, {state}
+            
+        """)
+
+        # Basic validation
+        if not all([productId, name, phone, email, address, pincode, city, state]):
+            return HttpResponse("All fields are required.")
+
+        if not phone.isdigit() or len(phone) != 10:
+            return HttpResponse("Enter a valid 10-digit phone number.")
+
+        if not pincode.isdigit() or len(pincode) != 6:
+            return HttpResponse("Enter a valid 6-digit pincode.")
+
+        try:
+            validate_email(email)
+        except ValidationError:
+            return HttpResponse("Invalid email address.")
+
+        try:
+            Enquiry.objects.create(
+                product=product,
+                name=name,
+                phone=phone,
+                email=email,
+                address=address,
+                pincode=pincode,  # fixed field name
+                city=city,
+                state=state
+            )
+            return render(request, 'front/confirmation.html')
+        except Exception as e:
+            return HttpResponse("Please try after sometime...")
+
+    return HttpResponse("Invalid request method.")

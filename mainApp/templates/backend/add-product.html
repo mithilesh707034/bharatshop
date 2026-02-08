@@ -265,89 +265,80 @@
                                 
                                     <script>
                                         document.addEventListener('DOMContentLoaded', function () {
-                                            // Prepopulate category data as a JavaScript object
-                                            const categoryData = [
+                                            var maincategorySelect = document.getElementById('maincategory-select');
+                                            var categorySelect = document.getElementById('subcategory-select');
+                                        
+                                            var specificationsData = [
                                                 {% for item in categories %}
                                                 {
-                                                    subcategory: '{{ item.name }}',
                                                     maincategory: '{{ item.maincategory.slug }}',
+                                                    category: '{{ item.slug }}',
                                                     specifications: {{ item.specifications|safe }}
                                                 },
                                                 {% endfor %}
                                             ];
-                                    
-                                            // Function to populate specifications in the table
+                                        
                                             function populateSpecificationsTable(specifications) {
-                                                const tableBody = document.getElementById('specificationsTable').querySelector('tbody');
-                                                tableBody.innerHTML = ''; // Clear existing rows
-                                    
+                                                var tableBody = document.querySelector('#specificationsTable tbody');
+                                                tableBody.innerHTML = '';
+                                        
                                                 for (const [key, value] of Object.entries(specifications)) {
-                                                    const row = `
+                                                    var row = `
                                                         <tr>
                                                             <td><input type="text" name="spec_key[]" value="${key}" class="form-control" placeholder="Enter Key"></td>
                                                             <td><input type="text" name="spec_value[]" value="${value}" class="form-control" placeholder="Enter Value"></td>
-                                                            <td>
-                                                                <button type="button" class="btn btn-danger btn-sm" onclick="removeSpecificationRow(this)">-</button>
-                                                            </td>
-                                                        </tr>
-                                                    `;
+                                                            <td><button type="button" class="btn btn-danger btn-sm" onclick="removeSpecificationRow(this)">-</button></td>
+                                                        </tr>`;
                                                     tableBody.innerHTML += row;
                                                 }
-                                    
-                                                // Add an empty row for additional specifications
-                                                const emptyRow = `
+                                        
+                                                // Add empty row for new spec entry
+                                                var emptyRow = `
                                                     <tr>
                                                         <td><input type="text" name="spec_key[]" class="form-control" placeholder="Enter Key"></td>
                                                         <td><input type="text" name="spec_value[]" class="form-control" placeholder="Enter Value"></td>
-                                                        <td>
-                                                            <button type="button" class="btn btn-success btn-sm" onclick="addSpecificationRow()">+</button>
-                                                        </td>
-                                                    </tr>
-                                                `;
+                                                        <td><button type="button" class="btn btn-success btn-sm" onclick="addSpecificationRow()">+</button></td>
+                                                    </tr>`;
                                                 tableBody.innerHTML += emptyRow;
                                             }
-                                    
-                                            // Event listener for category and subcategory selection
-                                            document.getElementById('subcategory-select').addEventListener('change', function () {
-                                                const subcategoryValue = this.value;
-                                                const maincategoryValue = document.getElementById('maincategory-select').value;
-                                    
-                                                // Find the matching category
-                                                const matchedCategory = categoryData.find(cat => 
-                                                    cat.subcategory === subcategoryValue && cat.maincategory === maincategoryValue
+                                        
+                                            function updateSpecifications() {
+                                                var selectedMain = maincategorySelect.value;
+                                                var selectedCat = categorySelect.value;
+                                        
+                                                var match = specificationsData.find(item =>
+                                                    item.maincategory === selectedMain && item.category === selectedCat
                                                 );
-                                    
-                                                if (matchedCategory) {
-                                                    populateSpecificationsTable(matchedCategory.specifications);
+                                        
+                                                if (match) {
+                                                    populateSpecificationsTable(match.specifications);
                                                 } else {
-                                                    // Clear table if no match is found
                                                     populateSpecificationsTable({});
                                                 }
-                                            });
-                                    
-                                            // Function to add a new specification row
+                                            }
+                                        
+                                            // Attach updateSpecifications to both dropdowns
+                                            maincategorySelect.addEventListener('change', updateSpecifications);
+                                            categorySelect.addEventListener('change', updateSpecifications);
+                                        
+                                            // Add/remove row helpers
                                             window.addSpecificationRow = function () {
-                                                const tableBody = document.getElementById('specificationsTable').querySelector('tbody');
-                                                const newRow = `
+                                                var tableBody = document.querySelector('#specificationsTable tbody');
+                                                var row = `
                                                     <tr>
                                                         <td><input type="text" name="spec_key[]" class="form-control" placeholder="Enter Key"></td>
                                                         <td><input type="text" name="spec_value[]" class="form-control" placeholder="Enter Value"></td>
-                                                        <td>
-                                                            <button type="button" class="btn btn-danger btn-sm" onclick="removeSpecificationRow(this)">-</button>
-                                                        </td>
-                                                    </tr>
-                                                `;
-                                                tableBody.innerHTML += newRow;
+                                                        <td><button type="button" class="btn btn-danger btn-sm" onclick="removeSpecificationRow(this)">-</button></td>
+                                                    </tr>`;
+                                                tableBody.innerHTML += row;
                                             };
-                                    
-                                            // Function to remove a specification row
-                                            window.removeSpecificationRow = function (button) {
-                                                const row = button.closest('tr');
-                                                row.remove();
+                                        
+                                            window.removeSpecificationRow = function (btn) {
+                                                btn.closest('tr').remove();
                                             };
                                         });
-                                    </script>
-                                    
+                                        </script>
+                                                                            
                                 
                                 
                         <div class="col-lg-12">

@@ -15,5 +15,6 @@ admin.site.register((
     Order,
     Address,
     Wishlist,
-    Slider
+    Slider,
+    Gallery,
     ))

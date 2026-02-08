@@ -4,8 +4,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Bharatshop &mdash; Shop Your Dream</title>
-
+    <title>
+        {%block title%}Jiva Mart &mdash; Shop Your Dream{%endblock%}
+    </title>
+    {%block description%}
+        <meta name="description" content="Jiva Mart is your one-stop destination for trendy and traditional Indian fashion. We offer a wide range of clothing, including sarees, kurtis, lehengas, and Indo-western wear, blending rich heritage with modern styles. Our mission is to bring high-quality, affordable fashion to everyone while celebrating India's vibrant culture.">
+    {%endblock%}
     <!-- libraries CSS -->
     <link rel="stylesheet" href="{%static 'assets/icon/flaticon_glamer.css'%}">
     <link rel="stylesheet" href="{%static 'assets/vendor/bootstrap/bootstrap.min.css'%}">
@@ -15,6 +19,9 @@
     <link rel="stylesheet" href="{%static 'assets/vendor/animate-wow/animate.min.css'%}">
     <!-- custom CSS -->
     <link rel="stylesheet" href="{%static 'assets/css/style.css'%}">
+    <link rel="icon" type="image/png" href="{%static 'assets/img/favicon.webp'%}">
+    <!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-Z5SEN03E30"></script>
 </head>
 
 <body>
@@ -27,8 +34,8 @@
         <!-- header -->
         <div class="ul-sidebar-header">
             <div class="ul-sidebar-header-logo">
-                <a href="/">
-                    <img src="{%static 'assets/img/logo.svg'%}" alt="logo" class="logo">
+                <a href="/" >
+                    <img src="https://image.indianstylehub.com/media/catalogue_logo/jivamart-removebg-preview.png" alt="logo" class="logo">
                 </a>    
             </div>
             <!-- sidebar closer -->
@@ -38,89 +45,41 @@
         <div class="ul-sidebar-header-nav-wrapper d-block d-lg-none"></div>
 
         <div class="ul-sidebar-about d-none d-lg-block">
-            <span class="title">About glamer</span>
-            <p class="mb-0">Phasellus eget fermentum mauris. Suspendisse nec dignissim nulla. Integer non quam commodo, scelerisque felis id, eleifend turpis. Phasellus in nulla quis erat tempor tristique eget vel purus. Nulla pharetra pharetra pharetra. Praesent varius eget justo ut lacinia. Phasellus pharetra, velit viverra lacinia consequat, ipsum odio mollis dolor, nec facilisis arcu arcu ultricies sapien. Quisque ut dapibus nunc. Vivamus sit amet efficitur velit. Phasellus eget fermentum mauris. Suspendisse nec dignissim nulla. Integer non quam commodo, scelerisque felis id, eleifend turpis. Phasellus in nulla quis erat tempor tristique eget vel purus. Nulla pharetra pharetra pharetra. Praesent varius eget justo ut lacinia. Phasellus pharetra velit.</p>
+            <span class="title">About Jiva Mart</span>
+            <p class="mb-0">Jiva Mart is your one-stop destination for trendy and traditional Indian fashion. We offer a wide range of clothing, including sarees, kurtis, lehengas, and Indo-western wear, blending rich heritage with modern styles. Our mission is to bring high-quality, affordable fashion to everyone while celebrating India's vibrant culture.<br>
+
+                We collaborate with skilled artisans to craft unique designs that reflect elegance and comfort. With a seamless shopping experience, secure payments, and fast delivery, we ensure customer satisfaction. Shop with Jiva Mart and embrace the perfect fusion of tradition and style!</p>
         </div>
 
 
-        <!-- product slider -->
+        {% comment %} <!-- product slider -->
         <div class="ul-sidebar-products-wrapper d-none d-lg-flex">
             <div class="ul-sidebar-products-slider swiper">
                 <div class="swiper-wrapper">
+                    {%for item in products%}
                     <!-- product card -->
                     <div class="swiper-slide">
                         <div class="ul-product">
                             <div class="ul-product-heading">
-                                <span class="ul-product-price">$99.00</span>
-                                <span class="ul-product-discount-tag">25% Off</span>
+                                <span class="ul-product-price">&#8377;{{item.price}}</span>
+                                <span class="ul-product-discount-tag">{{item.discount}}% Off</span>
                             </div>
 
                             <div class="ul-product-img">
-                                <img src="{%static 'assets/img/product-img-1.jpg'%}" alt="Product Image">
+                                <img src="{{item.image1}}" alt="Product Image">
 
                                 <div class="ul-product-actions">
-                                    <button><i class="flaticon-shopping-bag"></i></button>
-                                    <a href="#"><i class="flaticon-hide"></i></a>
-                                    <button><i class="flaticon-heart"></i></button>
+                                    <a href="/product-details/{{item.name|slugify}}/{{item.id}}"><i class="flaticon-hide"></i></a>
                                 </div>
                             </div>
 
                             <div class="ul-product-txt">
-                                <h4 class="ul-product-title"><a href="/shop-details">Orange Airsuit</a></h4>
-                                <h5 class="ul-product-category"><a href="/shop">Fashion Bag</a></h5>
+                                <h4 class="ul-product-title"><a href="/product-details/{{item.name|slugify}}/{{item.id}}">{{item.name}}</a></h4>
+                                <h5 class="ul-product-category"><a href="/{{item.maincategory.slug}}">{{item.maincategory.name}}</a></h5>
                             </div>
                         </div>
                     </div>
-
-                    <!-- product card -->
-                    <div class="swiper-slide">
-                        <div class="ul-product">
-                            <div class="ul-product-heading">
-                                <span class="ul-product-price">$99.00</span>
-                                <span class="ul-product-discount-tag">25% Off</span>
-                            </div>
-
-                            <div class="ul-product-img">
-                                <img src="{%static 'assets/img/product-img-2.jpg'%}" alt="Product Image">
-
-                                <div class="ul-product-actions">
-                                    <button><i class="flaticon-shopping-bag"></i></button>
-                                    <a href="#"><i class="flaticon-hide"></i></a>
-                                    <button><i class="flaticon-heart"></i></button>
-                                </div>
-                            </div>
-
-                            <div class="ul-product-txt">
-                                <h4 class="ul-product-title"><a href="/shop-details">Orange Airsuit</a></h4>
-                                <h5 class="ul-product-category"><a href="/shop">Fashion Bag</a></h5>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- product card -->
-                    <div class="swiper-slide">
-                        <div class="ul-product">
-                            <div class="ul-product-heading">
-                                <span class="ul-product-price">$99.00</span>
-                                <span class="ul-product-discount-tag">25% Off</span>
-                            </div>
-
-                            <div class="ul-product-img">
-                                <img src="{%static 'assets/img/product-img-2.jpg'%}" alt="Product Image">
-
-                                <div class="ul-product-actions">
-                                    <button><i class="flaticon-shopping-bag"></i></button>
-                                    <a href="#"><i class="flaticon-hide"></i></a>
-                                    <button><i class="flaticon-heart"></i></button>
-                                </div>
-                            </div>
-
-                            <div class="ul-product-txt">
-                                <h4 class="ul-product-title"><a href="/shop-details">Orange Airsuit</a></h4>
-                                <h5 class="ul-product-category"><a href="/shop">Fashion Bag</a></h5>
-                            </div>
-                        </div>
-                    </div>
+                    {%endfor%}
                 </div>
             </div>
 
@@ -128,11 +87,7 @@
                 <button class="prev"><i class="flaticon-left-arrow"></i></button>
                 <button class="next"><i class="flaticon-arrow-point-to-right"></i></button>
             </div>
-        </div>
-
-        <div class="ul-sidebar-about d-none d-lg-block">
-            <p class="mb-0">Phasellus eget fermentum mauris. Suspendisse nec dignissim nulla. Integer non quam commodo, scelerisque felis id, eleifend turpis. Phasellus in nulla quis erat tempor tristique eget vel purus. Nulla pharetra pharetra pharetra. Praesent varius eget justo ut lacinia. Phasellus pharetra, velit viverra lacinia consequat, ipsum odio mollis dolor, nec facilisis arcu arcu ultricies sapien. Quisque ut dapibus nunc. Vivamus sit amet efficitur velit. Phasellus eget fermentum mauris. Suspendisse nec dignissim nulla. Integer non quam commodo, scelerisque felis id, eleifend turpis. Phasellus in nulla quis erat tempor tristique eget vel purus. Nulla pharetra pharetra pharetra. Praesent varius eget justo ut lacinia. Phasellus pharetra velit.</p>
-        </div>
+        </div> {% endcomment %}
 
         <!-- sidebar footer -->
         <div class="ul-sidebar-footer">
@@ -198,23 +153,14 @@
                     <!-- header left -->
                     <div class="header-bottom-left">
                         <div class="logo-container">
-                            <a href="/" class="d-inline-block"><img src="{%static 'assets/img/logo.svg'%}" alt="logo" class="logo"></a>
+                            <a href="/" class="d-inline-block"><img src="https://image.indianstylehub.com/media/catalogue_logo/jivamart-removebg-preview.png" style="height:60px;width: 60px;" alt="logo" class="logo"></a>
                         </div>
 
                         <!-- search form -->
                         <div class="ul-header-search-form-wrapper flex-grow-1 flex-shrink-0">
-                            <form action="#" class="ul-header-search-form">
-                                <div class="dropdown-wrapper">
-                                    <select name="search-category" id="ul-header-search-category">
-                                        <option data-placeholder="true">Select Category</option>
-                                        <option value="1">Clothing</option>
-                                        <option value="2">Watches</option>
-                                        <option value="3">Jewellery</option>
-                                        <option value="4">Glasses</option>
-                                    </select>
-                                </div>
+                            <form action="/search/" class="ul-header-search-form">
                                 <div class="ul-header-search-form-right">
-                                    <input type="search" name="header-search" id="ul-header-search" placeholder="Search Here">
+                                    <input type="search" name="query" id="ul-header-search" placeholder="Search Here" value="{{query}}">
                                     <button type="submit"><span class="icon"><i class="flaticon-search-interface-symbol"></i></span></button>
                                 </div>
                             </form>
@@ -228,86 +174,27 @@
                         <div class="to-go-to-sidebar-in-mobile">
                             <nav class="ul-header-nav">
                                 <a href="/">Home</a>
-                                <a href="/shop">Shop</a>
-                                <a href="/shop">Women</a>
-                                <a href="/shop">Men's</a>
-                                <a href="/shop">Kids</a>
+                                <a href="/all">Shop</a>
+                                <a href="/all">Women</a>
+                                <a href="/all">Men's</a>
+                                <a href="/all">Kids</a>
                                 <a href="/blog">Blog</a>
 
                                 <div class="has-sub-menu has-mega-menu">
                                     <a role="button">Pages</a>
                                     <div class="ul-header-submenu ul-header-megamenu">
+                                        {%for mcat in maincategories%}
                                         <div class="single-col">
-                                            <span class="single-col-title">Inner Pages</span>
+                                            <span class="single-col-title">{{mcat.name}}</span>
                                             <ul>
-                                                <li><a href="/about-us">About</a></li>
-                                                <li><a href="/blog">Blogs</a></li>
-                                                <li><a href="/contact">Contact</a></li>
-                                                <li><a href="faq.html">FAQ</a></li>
-                                                <li><a href="our-store.html">Our Store</a></li>
-                                                <li><a href="reviews.html">Reviews</a></li>
+                                                {%for cat in categories%}
+                                                {%if mcat.slug == cat.maincategory.slug%}
+                                                <li><a href="/filter/?min_price=0&max_price=10000&maincategory={{mcat.id}}&category%5B%5D={{cat.id}}">{{cat.name}}</a></li>
+                                                {%endif%}
+                                                {%endfor%}
                                             </ul>
                                         </div>
-
-                                        <div class="single-col">
-                                            <span class="single-col-title">Shop Pages</span>
-                                            <ul>
-                                                <li><a href="/shop">Shop Left Sidebar</a></li>
-                                                <li><a href="shop-right-sidebar.html">Shop Right Sidebar</a></li>
-                                                <li><a href="shop-no-sidebar.html">Shop Full Width</a></li>
-                                                <li><a href="/shop-details">Shop Details</a></li>
-                                                <li><a href="wishlist.html">Wishlist</a></li>
-                                                <li><a href="/cart">Cart</a></li>
-                                                <li><a href="checkout.html">Checkout</a></li>
-                                            </ul>
-                                        </div>
-
-                                        <div class="single-col">
-                                            <span class="single-col-title">Men's</span>
-                                            <ul>
-                                                <li><a href="#">Clothing</a></li>
-                                                <li><a href="#">Footwear</a></li>
-                                                <li><a href="#">Accessories</a></li>
-                                                <li><a href="#">Activewear</a></li>
-                                                <li><a href="#">Grooming</a></li>
-                                                <li><a href="#">Ethnic Wear</a></li>
-                                            </ul>
-                                        </div>
-
-                                        <div class="single-col">
-                                            <span class="single-col-title">Women's</span>
-                                            <ul>
-                                                <li><a href="#">Clothing</a></li>
-                                                <li><a href="#">Footwear</a></li>
-                                                <li><a href="#">Bags & Accessories</a></li>
-                                                <li><a href="#">Activewear</a></li>
-                                                <li><a href="#">Beauty & Grooming</a></li>
-                                                <li><a href="#">Ethnic Wear</a></li>
-                                            </ul>
-                                        </div>
-
-                                        <div class="single-col">
-                                            <span class="single-col-title">Children's</span>
-                                            <ul>
-                                                <li><a href="#">Clothing</a></li>
-                                                <li><a href="#">Footwear</a></li>
-                                                <li><a href="#">Accessories</a></li>
-                                                <li><a href="#">Toys & Games</a></li>
-                                                <li><a href="#">Baby Essentials</a></li>
-                                            </ul>
-                                        </div>
-
-                                        <div class="single-col">
-                                            <span class="single-col-title">Jewellery</span>
-                                            <ul>
-                                                <li><a href="#">Ethnic & Traditional Jewellery</a></li>
-                                                <li><a href="#">Bridal Jewellery</a></li>
-                                                <li><a href="#">Bracelets</a></li>
-                                                <li><a href="#">Rings</a></li>
-                                                <li><a href="#">Earrings</a></li>
-                                                <li><a href="#">Chains & Pendants</a></li>
-                                            </ul>
-                                        </div>
+                                        {%endfor%}
                                     </div>
                                 </div>
                             </nav>
@@ -318,8 +205,8 @@
                     <div class="ul-header-actions">
                         <button class="ul-header-mobile-search-opener d-xxl-none"><i class="flaticon-search-interface-symbol"></i></button>
                         <button><i class="flaticon-user"></i></button>
-                        <a href="wishlist.html"><i class="flaticon-heart"></i></a>
-                        <a href="/cart"><i class="flaticon-shopping-bag"></i></a>
+                        <a href="#!"><i class="flaticon-heart"></i></a>
+                        <a href="#!"><i class="flaticon-shopping-bag"></i></a>
                     </div>
 
                     <!-- sidebar opener -->
@@ -341,57 +228,17 @@
                     <div class="ul-banner-slider-wrapper">
                         <div class="ul-banner-slider swiper">
                             <div class="swiper-wrapper">
+                                {%for item in slider%}
                                 <!-- single slide -->
                                 <div class="swiper-slide ul-banner-slide">
                                     <div class="ul-banner-slide-img">
-                                        <img src="{%static 'assets/img/banner-slide-1.jpg'%}" alt="Banner Image">
+                                        <img src="{{item.image}}" alt="Banner Image">
                                     </div>
                                     <div class="ul-banner-slide-txt">
-                                        <span class="ul-banner-slide-sub-title">Perfect for Summer Evenings</span>
-                                        <h1 class="ul-banner-slide-title">Casual and Stylish for All Seasons</h1>
-                                        <p class="ul-banner-slide-price">Starting From <span class="price">$129</span></p>
-                                        <a href="/shop" class="ul-btn">SHOP NOW <i class="flaticon-up-right-arrow"></i></a>
+                                        <a href="{{item.link}}" class="ul-btn" target="_blank">SHOP NOW <i class="flaticon-up-right-arrow"></i></a>
                                     </div>
                                 </div>
-
-                                <!-- single slide -->
-                                <div class="swiper-slide ul-banner-slide ul-banner-slide--2">
-                                    <div class="ul-banner-slide-img">
-                                        <img src="{%static 'assets/img/banner-slide-2.jpg'%}" alt="Banner Image">
-                                    </div>
-                                    <div class="ul-banner-slide-txt">
-                                        <span class="ul-banner-slide-sub-title">Perfect for Summer Evenings</span>
-                                        <h1 class="ul-banner-slide-title">Casual and Stylish for All Seasons</h1>
-                                        <p class="ul-banner-slide-price">Starting From <span class="price">$129</span></p>
-                                        <a href="/shop" class="ul-btn">SHOP NOW <i class="flaticon-up-right-arrow"></i></a>
-                                    </div>
-                                </div>
-
-                                <!-- single slide -->
-                                <div class="swiper-slide ul-banner-slide ul-banner-slide--3">
-                                    <div class="ul-banner-slide-img">
-                                        <img src="{%static 'assets/img/banner-slide-3.jpg'%}" alt="Banner Image">
-                                    </div>
-                                    <div class="ul-banner-slide-txt">
-                                        <span class="ul-banner-slide-sub-title">Perfect for Summer Evenings</span>
-                                        <h1 class="ul-banner-slide-title">Casual and Stylish for All Seasons</h1>
-                                        <p class="ul-banner-slide-price">Starting From <span class="price">$129</span></p>
-                                        <a href="/shop" class="ul-btn">SHOP NOW <i class="flaticon-up-right-arrow"></i></a>
-                                    </div>
-                                </div>
-
-                                <!-- single slide -->
-                                <div class="swiper-slide ul-banner-slide">
-                                    <div class="ul-banner-slide-img">
-                                        <img src="{%static 'assets/img/banner-slide-1.jpg'%}" alt="Banner Image">
-                                    </div>
-                                    <div class="ul-banner-slide-txt">
-                                        <span class="ul-banner-slide-sub-title">Perfect for Summer Evenings</span>
-                                        <h1 class="ul-banner-slide-title">Casual and Stylish for All Seasons</h1>
-                                        <p class="ul-banner-slide-price">Starting From <span class="price">$129</span></p>
-                                        <a href="/shop" class="ul-btn">SHOP NOW <i class="flaticon-up-right-arrow"></i></a>
-                                    </div>
-                                </div>
+                            {%endfor%}  
                             </div>
 
                             <!-- slider navigation -->
@@ -407,18 +254,12 @@
                     <div class="ul-banner-img-slider-wrapper">
                         <div class="ul-banner-img-slider swiper overflow-visible">
                             <div class="swiper-wrapper">
+                                {%for item in slider%}
                                 <div class="swiper-slide">
-                                    <img src="{%static 'assets/img/banner-img-slide-3.jpg'%}" alt="Banner Image">
+                                    <img src="{{item.image}}" alt="Banner Image">
                                 </div>
-                                <div class="swiper-slide">
-                                    <img src="{%static 'assets/img/banner-img-slide-1.jpg'%}" alt="Banner Image">
-                                </div>
-                                <div class="swiper-slide">
-                                    <img src="{%static 'assets/img/banner-img-slide-2.jpg'%}" alt="Banner Image">
-                                </div>
-                                <div class="swiper-slide">
-                                    <img src="{%static 'assets/img/banner-img-slide-3.jpg'%}" alt="Banner Image">
-                                </div>
+                                {%endfor%}
+                                
                             </div>
                         </div>
                     </div>
@@ -433,125 +274,24 @@
             <section class="ul-categories">
                 <div class="ul-inner-container">
                     <div class="row row-cols-lg-4 row-cols-md-3 row-cols-2 row-cols-xxs-1 ul-bs-row">
+                        {%for item in maincategories%}
                         <!-- single category -->
                         <div class="col">
-                            <a class="ul-category" href="/shop">
+                            <a class="ul-category" href="/{{item.slug}}">
                                 <div class="ul-category-img">
-                                    <img src="{%static 'assets/img/category-1.jpg'%}" alt="Category Image">
+                                    <img src="{{item.image}}" alt="Category Image">
                                 </div>
                                 <div class="ul-category-txt">
-                                    <span>Men</span>
+                                    <span>{{item.name}}</span>
                                 </div>
                                 <div class="ul-category-btn">
                                     <span><i class="flaticon-arrow-point-to-right"></i></span>
                                 </div>
                             </a>
                         </div>
+                        {%endfor%}
 
-                        <!-- single category -->
-                        <div class="col">
-                            <a class="ul-category" href="/shop">
-                                <div class="ul-category-img">
-                                    <img src="{%static 'assets/img/category-2.jpg'%}" alt="Category Image">
-                                </div>
-                                <div class="ul-category-txt">
-                                    <span>Kids</span>
-                                </div>
-                                <div class="ul-category-btn">
-                                    <span><i class="flaticon-arrow-point-to-right"></i></span>
-                                </div>
-                            </a>
-                        </div>
-
-                        <!-- single category -->
-                        <div class="col">
-                            <a class="ul-category" href="/shop">
-                                <div class="ul-category-img">
-                                    <img src="{%static 'assets/img/category-3.jpg'%}" alt="Category Image">
-                                </div>
-                                <div class="ul-category-txt">
-                                    <span>Pants</span>
-                                </div>
-                                <div class="ul-category-btn">
-                                    <span><i class="flaticon-arrow-point-to-right"></i></span>
-                                </div>
-                            </a>
-                        </div>
-
-                        <!-- single category -->
-                        <div class="col">
-                            <a class="ul-category" href="/shop">
-                                <div class="ul-category-img">
-                                    <img src="{%static 'assets/img/category-1.jpg'%}" alt="Category Image">
-                                </div>
-                                <div class="ul-category-txt">
-                                    <span>Men</span>
-                                </div>
-                                <div class="ul-category-btn">
-                                    <span><i class="flaticon-arrow-point-to-right"></i></span>
-                                </div>
-                            </a>
-                        </div>
-
-                        <!-- single category -->
-                        <div class="col">
-                            <a class="ul-category" href="/shop">
-                                <div class="ul-category-img">
-                                    <img src="{%static 'assets/img/category-4.jpg'%}" alt="Category Image">
-                                </div>
-                                <div class="ul-category-txt">
-                                    <span>Women</span>
-                                </div>
-                                <div class="ul-category-btn">
-                                    <span><i class="flaticon-arrow-point-to-right"></i></span>
-                                </div>
-                            </a>
-                        </div>
-
-                        <!-- single category -->
-                        <div class="col">
-                            <a class="ul-category" href="/shop">
-                                <div class="ul-category-img">
-                                    <img src="{%static 'assets/img/category-5.jpg'%}" alt="Category Image">
-                                </div>
-                                <div class="ul-category-txt">
-                                    <span>Jeans</span>
-                                </div>
-                                <div class="ul-category-btn">
-                                    <span><i class="flaticon-arrow-point-to-right"></i></span>
-                                </div>
-                            </a>
-                        </div>
-
-                        <!-- single category -->
-                        <div class="col">
-                            <a class="ul-category" href="/shop">
-                                <div class="ul-category-img">
-                                    <img src="{%static 'assets/img/category-6.jpg'%}" alt="Category Image">
-                                </div>
-                                <div class="ul-category-txt">
-                                    <span>Sweater</span>
-                                </div>
-                                <div class="ul-category-btn">
-                                    <span><i class="flaticon-arrow-point-to-right"></i></span>
-                                </div>
-                            </a>
-                        </div>
-
-                        <!-- single category -->
-                        <div class="col">
-                            <a class="ul-category" href="/shop">
-                                <div class="ul-category-img">
-                                    <img src="{%static 'assets/img/category-7.jpg'%}" alt="Category Image">
-                                </div>
-                                <div class="ul-category-txt">
-                                    <span>Shoe</span>
-                                </div>
-                                <div class="ul-category-btn">
-                                    <span><i class="flaticon-arrow-point-to-right"></i></span>
-                                </div>
-                            </a>
-                        </div>
+                        
                     </div>
                 </div>
             </section>
@@ -565,8 +305,8 @@
                 <div class="ul-inner-container">
                     <div class="ul-section-heading">
                         <div class="left">
-                            <span class="ul-section-sub-title">Summer collection</span>
-                            <h2 class="ul-section-title">Shopping Every Day</h2>
+                            <span class="ul-section-sub-title">Latest collection</span>
+                            <h2 class="ul-section-title">Our Latest Product</h2>
                         </div>
 
                         <div class="right"><a href="#" class="ul-btn">More Collection <i class="flaticon-up-right-arrow"></i></a></div>
@@ -574,98 +314,52 @@
 
 
                     <div class="row ul-bs-row">
-                        <!-- 1st row -->
                         <div class="col-lg-3 col-md-4 col-12">
                             <!-- sub bannner -->
                             <div class="ul-products-sub-banner">
                                 <div class="ul-products-sub-banner-img">
-                                    <img src="{%static 'assets/img/products-sub-banner-1.jpg'%}" alt="Sub Banner Image">
+                                    <img src="{%static 'assets/img/products-sub-banner-2.jpg'%}" alt="Sub Banner Image">
                                 </div>
                                 <div class="ul-products-sub-banner-txt">
-                                    <h3 class="ul-products-sub-banner-title">Trending Now Only This Weekend!</h3>
-                                    <a href="/shop" class="ul-btn">Shop Now <i class="flaticon-up-right-arrow"></i></a>
+                                    <h3 class="ul-products-sub-banner-title">Latest Collection For You</h3>
+                                    <a href="/all" class="ul-btn">Shop Now <i class="flaticon-up-right-arrow"></i></a>
                                 </div>
                             </div>
                         </div>
-
                         <div class="col-lg-9 col-md-8 col-12">
                             <!-- products grid -->
                             <div class="swiper ul-products-slider-1">
                                 <div class="swiper-wrapper">
+                                    {%for item in products%}
                                     <!-- product card -->
                                     <div class="swiper-slide">
                                         <div class="ul-product">
                                             <div class="ul-product-heading">
-                                                <span class="ul-product-price">$98.00</span>
-                                                <span class="ul-product-discount-tag">24% Off</span>
+                                                <span class="ul-product-price">&#8377;{{item.price}}</span>
+                                                <span class="ul-product-discount-tag">{{item.discount}}% Off</span>
                                             </div>
 
                                             <div class="ul-product-img">
-                                                <img src="{%static 'assets/img/product-img-1.jpg'%}" alt="Product Image">
+                                                <img src="{{item.image1}}" style="height:250px;width:250px" alt="Product Image">
 
                                                 <div class="ul-product-actions">
-                                                    <button><i class="flaticon-shopping-bag"></i></button>
-                                                    <a href="#"><i class="flaticon-hide"></i></a>
-                                                    <button><i class="flaticon-heart"></i></button>
+                                                    <a href="/product-details/{{item.name|slugify}}/{{item.id}}"><i class="flaticon-hide"></i></a>
+
                                                 </div>
                                             </div>
 
                                             <div class="ul-product-txt">
-                                                <h4 class="ul-product-title"><a href="/shop-details">Orange Airsuit</a></h4>
-                                                <h5 class="ul-product-category"><a href="/shop">Fashion Bag</a></h5>
+                                                <h4 class="ul-product-title"><a href="/product-details/{{item.name|slugify}}/{{item.id}}">{{item.name}}</a></h4>
+                                                <h5 class="ul-product-category"><a href="/{{item.maincategory.slug}}">{{item.maincategory.name}}</a></h5>
                                             </div>
                                         </div>
                                     </div>
 
                                     <!-- product card -->
-                                    <div class="swiper-slide">
-                                        <div class="ul-product">
-                                            <div class="ul-product-heading">
-                                                <span class="ul-product-price">$99.00</span>
-                                                <span class="ul-product-discount-tag">25% Off</span>
-                                            </div>
+                                     {%endfor%}
+                                    
 
-                                            <div class="ul-product-img">
-                                                <img src="{%static 'assets/img/product-img-2.jpg'%}" alt="Product Image">
-
-                                                <div class="ul-product-actions">
-                                                    <button><i class="flaticon-shopping-bag"></i></button>
-                                                    <a href="#"><i class="flaticon-hide"></i></a>
-                                                    <button><i class="flaticon-heart"></i></button>
-                                                </div>
-                                            </div>
-
-                                            <div class="ul-product-txt">
-                                                <h4 class="ul-product-title"><a href="/shop-details">Orange Airsuit</a></h4>
-                                                <h5 class="ul-product-category"><a href="/shop">Fashion Bag</a></h5>
-                                            </div>
-                                        </div>
-                                    </div>
-
-                                    <!-- product card -->
-                                    <div class="swiper-slide">
-                                        <div class="ul-product">
-                                            <div class="ul-product-heading">
-                                                <span class="ul-product-price">$99.00</span>
-                                                <span class="ul-product-discount-tag">25% Off</span>
-                                            </div>
-
-                                            <div class="ul-product-img">
-                                                <img src="{%static 'assets/img/product-img-3.jpg'%}" alt="Product Image">
-
-                                                <div class="ul-product-actions">
-                                                    <button><i class="flaticon-shopping-bag"></i></button>
-                                                    <a href="#"><i class="flaticon-hide"></i></a>
-                                                    <button><i class="flaticon-heart"></i></button>
-                                                </div>
-                                            </div>
-
-                                            <div class="ul-product-txt">
-                                                <h4 class="ul-product-title"><a href="/shop-details">Orange Airsuit</a></h4>
-                                                <h5 class="ul-product-category"><a href="/shop">Fashion Bag</a></h5>
-                                            </div>
-                                        </div>
-                                    </div>
+                                    
                                 </div>
                             </div>
 
@@ -676,107 +370,7 @@
                             </div>
                         </div>
 
-                        <!-- 2nd row -->
-                        <div class="col-lg-3 col-md-4 col-12">
-                            <!-- sub bannner -->
-                            <div class="ul-products-sub-banner">
-                                <div class="ul-products-sub-banner-img">
-                                    <img src="{%static 'assets/img/products-sub-banner-2.jpg'%}" alt="Sub Banner Image">
-                                </div>
-                                <div class="ul-products-sub-banner-txt">
-                                    <h3 class="ul-products-sub-banner-title">Trending Now Only This Weekend!</h3>
-                                    <a href="/shop" class="ul-btn">Shop Now <i class="flaticon-up-right-arrow"></i></a>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="col-lg-9 col-md-8 col-12">
-                            <!-- products grid -->
-                            <div class="swiper ul-products-slider-2">
-                                <div class="swiper-wrapper">
-                                    <!-- product card -->
-                                    <div class="swiper-slide">
-                                        <div class="ul-product">
-                                            <div class="ul-product-heading">
-                                                <span class="ul-product-price">$99.00</span>
-                                                <span class="ul-product-discount-tag">25% Off</span>
-                                            </div>
-
-                                            <div class="ul-product-img">
-                                                <img src="{%static 'assets/img/product-img-1.jpg'%}" alt="Product Image">
-
-                                                <div class="ul-product-actions">
-                                                    <button><i class="flaticon-shopping-bag"></i></button>
-                                                    <a href="#"><i class="flaticon-hide"></i></a>
-                                                    <button><i class="flaticon-heart"></i></button>
-                                                </div>
-                                            </div>
-
-                                            <div class="ul-product-txt">
-                                                <h4 class="ul-product-title"><a href="/shop-details">Orange Airsuit</a></h4>
-                                                <h5 class="ul-product-category"><a href="/shop">Fashion Bag</a></h5>
-                                            </div>
-                                        </div>
-                                    </div>
-
-                                    <!-- product card -->
-                                    <div class="swiper-slide">
-                                        <div class="ul-product">
-                                            <div class="ul-product-heading">
-                                                <span class="ul-product-price">$99.00</span>
-                                                <span class="ul-product-discount-tag">25% Off</span>
-                                            </div>
-
-                                            <div class="ul-product-img">
-                                                <img src="{%static 'assets/img/product-img-2.jpg'%}" alt="Product Image">
-
-                                                <div class="ul-product-actions">
-                                                    <button><i class="flaticon-shopping-bag"></i></button>
-                                                    <a href="#"><i class="flaticon-hide"></i></a>
-                                                    <button><i class="flaticon-heart"></i></button>
-                                                </div>
-                                            </div>
-
-                                            <div class="ul-product-txt">
-                                                <h4 class="ul-product-title"><a href="/shop-details">Orange Airsuit</a></h4>
-                                                <h5 class="ul-product-category"><a href="/shop">Fashion Bag</a></h5>
-                                            </div>
-                                        </div>
-                                    </div>
-
-                                    <!-- product card -->
-                                    <div class="swiper-slide">
-                                        <div class="ul-product">
-                                            <div class="ul-product-heading">
-                                                <span class="ul-product-price">$99.00</span>
-                                                <span class="ul-product-discount-tag">25% Off</span>
-                                            </div>
-
-                                            <div class="ul-product-img">
-                                                <img src="{%static 'assets/img/product-img-3.jpg'%}" alt="Product Image">
-
-                                                <div class="ul-product-actions">
-                                                    <button><i class="flaticon-shopping-bag"></i></button>
-                                                    <a href="#"><i class="flaticon-hide"></i></a>
-                                                    <button><i class="flaticon-heart"></i></button>
-                                                </div>
-                                            </div>
-
-                                            <div class="ul-product-txt">
-                                                <h4 class="ul-product-title"><a href="/shop-details">Orange Airsuit</a></h4>
-                                                <h5 class="ul-product-category"><a href="/shop">Fashion Bag</a></h5>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <!-- slider navigation -->
-                            <div class="ul-products-slider-nav ul-products-slider-2-nav">
-                                <button class="prev"><i class="flaticon-left-arrow"></i></button>
-                                <button class="next"><i class="flaticon-arrow-point-to-right"></i></button>
-                            </div>
-                        </div>
+                        
                     </div>
                 </div>
             </section>
@@ -785,30 +379,10 @@
 
 
         <!-- AD SECTION START -->
-        <div class="ul-container">
-            <section class="ul-ad">
-                <div class="ul-inner-container">
-                    <div class="ul-ad-content">
-                        <div class="ul-ad-txt">
-                            <span class="ul-ad-sub-title">Trending Products</span>
-                            <h2 class="ul-section-title">Get 30% Discount On All Hudis!</h2>
-                            <div class="ul-ad-categories">
-                                <span class="category"><span><i class="flaticon-check-mark"></i></span>Zara</span>
-                                <span class="category"><span><i class="flaticon-check-mark"></i></span>Gucie</span>
-                                <span class="category"><span><i class="flaticon-check-mark"></i></span>Publo</span>
-                                <span class="category"><span><i class="flaticon-check-mark"></i></span>Men's</span>
-                                <span class="category"><span><i class="flaticon-check-mark"></i></span>Women's</span>
-                            </div>
-                        </div>
-
-                        <div class="ul-ad-img">
-                            <img src="{%static 'assets/img/ad-img.png'%}" alt="Ad Image">
-                        </div>
-
-                        <a href="/shop" class="ul-btn">Check Discount <i class="flaticon-up-right-arrow"></i></a>
-                    </div>
-                </div>
-            </section>
+        <div class="ul-container  mt-4 mb-4 p-3 rounded-3 bg-light text-center">
+            <a href="#">
+            <img src="https://image.indianstylehub.com/media/catalogue_logo/banner1.jpeg" alt="Ad Image"> 
+            </a>    
         </div>
         <!-- AD SECTION END -->
 
@@ -826,9 +400,9 @@
                         <div class="right">
                             <div class="ul-most-sell-filter-navs">
                                 <button type="button" data-filter="all">All Products</button>
-                                <button type="button" data-filter=".best-selling">Best Selling</button>
-                                <button type="button" data-filter=".on-selling">On Selling</button>
-                                <button type="button" data-filter=".top-rating">Top Rating</button>
+                                {%for item in maincategories%}
+                                <button type="button" data-filter=".{{item.slug}}">{{item.name}}</button>
+                                {%endfor%}
                             </div>
                         </div>
                     </div>
@@ -836,269 +410,25 @@
 
                     <!-- products grid -->
                     <div class="ul-bs-row row row-cols-xl-4 row-cols-lg-3 row-cols-sm-2 row-cols-1 ul-filter-products-wrapper">
+                        {%for item in filteredProduct%}
                         <!-- product card -->
-                        <div class="mix col best-selling">
+                        <div class="mix col {{item.maincategory.slug}}">
                             <div class="ul-product-horizontal">
                                 <div class="ul-product-horizontal-img">
-                                    <img src="{%static 'assets/img/product-img-sm-1.jpg'%}" alt="Product Image">
+                                    <img src="{{item.image1}}" style="height:100px;width:100px" alt="Product Image">
                                 </div>
 
                                 <div class="ul-product-horizontal-txt">
-                                    <span class="ul-product-price">$99.00</span>
-                                    <h4 class="ul-product-title"><a href="/shop-details">Orange Airsuit</a></h4>
-                                    <h5 class="ul-product-category"><a href="/shop">Fashion Bag</a></h5>
-                                    <div class="ul-product-rating">
-                                        <span class="star"><i class="flaticon-star"></i></span>
-                                        <span class="star"><i class="flaticon-star"></i></span>
-                                        <span class="star"><i class="flaticon-star"></i></span>
-                                        <span class="star"><i class="flaticon-star"></i></span>
-                                        <span class="star"><i class="flaticon-star"></i></span>
-                                    </div>
+                                    <span class="ul-product-price">&#8377;{{item.price}}</span>
+                                    <h4 class="ul-product-title"><a href="/product-details/{{item.name|slugify}}/{{item.id}}">{{item.name|slice:"18"}}...</a></h4>
+                                    <h5 class="ul-product-category"><a href="/{{item.maincategory.slug}}">{{item.maincategory.name}}</a></h5>
+                                    
                                 </div>
                             </div>
                         </div>
+                        {%endfor%}
 
-                        <!-- product card -->
-                        <div class="mix col on-selling">
-                            <div class="ul-product-horizontal">
-                                <div class="ul-product-horizontal-img">
-                                    <img src="{%static 'assets/img/product-img-sm-2.jpg'%}" alt="Product Image">
-                                </div>
-
-                                <div class="ul-product-horizontal-txt">
-                                    <span class="ul-product-price">$99.00</span>
-                                    <h4 class="ul-product-title"><a href="/shop-details">Orange Airsuit</a></h4>
-                                    <h5 class="ul-product-category"><a href="/shop">Fashion Bag</a></h5>
-                                    <div class="ul-product-rating">
-                                        <span class="star"><i class="flaticon-star"></i></span>
-                                        <span class="star"><i class="flaticon-star"></i></span>
-                                        <span class="star"><i class="flaticon-star"></i></span>
-                                        <span class="star"><i class="flaticon-star"></i></span>
-                                        <span class="star"><i class="flaticon-star"></i></span>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- product card -->
-                        <div class="mix col top-rating">
-                            <div class="ul-product-horizontal">
-                                <div class="ul-product-horizontal-img">
-                                    <img src="{%static 'assets/img/product-img-sm-3.jpg'%}" alt="Product Image">
-                                </div>
-
-                                <div class="ul-product-horizontal-txt">
-                                    <span class="ul-product-price">$99.00</span>
-                                    <h4 class="ul-product-title"><a href="/shop-details">Orange Airsuit</a></h4>
-                                    <h5 class="ul-product-category"><a href="/shop">Fashion Bag</a></h5>
-                                    <div class="ul-product-rating">
-                                        <span class="star"><i class="flaticon-star"></i></span>
-                                        <span class="star"><i class="flaticon-star"></i></span>
-                                        <span class="star"><i class="flaticon-star"></i></span>
-                                        <span class="star"><i class="flaticon-star"></i></span>
-                                        <span class="star"><i class="flaticon-star"></i></span>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- product card -->
-                        <div class="mix col top-rating">
-                            <div class="ul-product-horizontal">
-                                <div class="ul-product-horizontal-img">
-                                    <img src="{%static 'assets/img/product-img-sm-4.jpg'%}" alt="Product Image">
-                                </div>
-
-                                <div class="ul-product-horizontal-txt">
-                                    <span class="ul-product-price">$99.00</span>
-                                    <h4 class="ul-product-title"><a href="/shop-details">Orange Airsuit</a></h4>
-                                    <h5 class="ul-product-category"><a href="/shop">Fashion Bag</a></h5>
-                                    <div class="ul-product-rating">
-                                        <span class="star"><i class="flaticon-star"></i></span>
-                                        <span class="star"><i class="flaticon-star"></i></span>
-                                        <span class="star"><i class="flaticon-star"></i></span>
-                                        <span class="star"><i class="flaticon-star"></i></span>
-                                        <span class="star"><i class="flaticon-star"></i></span>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- product card -->
-                        <div class="mix col on-selling">
-                            <div class="ul-product-horizontal">
-                                <div class="ul-product-horizontal-img">
-                                    <img src="{%static 'assets/img/product-img-sm-5.jpg'%}" alt="Product Image">
-                                </div>
-
-                                <div class="ul-product-horizontal-txt">
-                                    <span class="ul-product-price">$99.00</span>
-                                    <h4 class="ul-product-title"><a href="/shop-details">Orange Airsuit</a></h4>
-                                    <h5 class="ul-product-category"><a href="/shop">Fashion Bag</a></h5>
-                                    <div class="ul-product-rating">
-                                        <span class="star"><i class="flaticon-star"></i></span>
-                                        <span class="star"><i class="flaticon-star"></i></span>
-                                        <span class="star"><i class="flaticon-star"></i></span>
-                                        <span class="star"><i class="flaticon-star"></i></span>
-                                        <span class="star"><i class="flaticon-star"></i></span>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- product card -->
-                        <div class="mix col best-selling">
-                            <div class="ul-product-horizontal">
-                                <div class="ul-product-horizontal-img">
-                                    <img src="{%static 'assets/img/product-img-sm-6.jpg'%}" alt="Product Image">
-                                </div>
-
-                                <div class="ul-product-horizontal-txt">
-                                    <span class="ul-product-price">$99.00</span>
-                                    <h4 class="ul-product-title"><a href="/shop-details">Orange Airsuit</a></h4>
-                                    <h5 class="ul-product-category"><a href="/shop">Fashion Bag</a></h5>
-                                    <div class="ul-product-rating">
-                                        <span class="star"><i class="flaticon-star"></i></span>
-                                        <span class="star"><i class="flaticon-star"></i></span>
-                                        <span class="star"><i class="flaticon-star"></i></span>
-                                        <span class="star"><i class="flaticon-star"></i></span>
-                                        <span class="star"><i class="flaticon-star"></i></span>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- product card -->
-                        <div class="mix col on-selling">
-                            <div class="ul-product-horizontal">
-                                <div class="ul-product-horizontal-img">
-                                    <img src="{%static 'assets/img/product-img-sm-7.jpg'%}" alt="Product Image">
-                                </div>
-
-                                <div class="ul-product-horizontal-txt">
-                                    <span class="ul-product-price">$99.00</span>
-                                    <h4 class="ul-product-title"><a href="/shop-details">Orange Airsuit</a></h4>
-                                    <h5 class="ul-product-category"><a href="/shop">Fashion Bag</a></h5>
-                                    <div class="ul-product-rating">
-                                        <span class="star"><i class="flaticon-star"></i></span>
-                                        <span class="star"><i class="flaticon-star"></i></span>
-                                        <span class="star"><i class="flaticon-star"></i></span>
-                                        <span class="star"><i class="flaticon-star"></i></span>
-                                        <span class="star"><i class="flaticon-star"></i></span>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- product card -->
-                        <div class="mix col top-rating">
-                            <div class="ul-product-horizontal">
-                                <div class="ul-product-horizontal-img">
-                                    <img src="{%static 'assets/img/product-img-sm-8.jpg'%}" alt="Product Image">
-                                </div>
-
-                                <div class="ul-product-horizontal-txt">
-                                    <span class="ul-product-price">$99.00</span>
-                                    <h4 class="ul-product-title"><a href="/shop-details">Orange Airsuit</a></h4>
-                                    <h5 class="ul-product-category"><a href="/shop">Fashion Bag</a></h5>
-                                    <div class="ul-product-rating">
-                                        <span class="star"><i class="flaticon-star"></i></span>
-                                        <span class="star"><i class="flaticon-star"></i></span>
-                                        <span class="star"><i class="flaticon-star"></i></span>
-                                        <span class="star"><i class="flaticon-star"></i></span>
-                                        <span class="star"><i class="flaticon-star"></i></span>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- product card -->
-                        <div class="mix col on-selling">
-                            <div class="ul-product-horizontal">
-                                <div class="ul-product-horizontal-img">
-                                    <img src="{%static 'assets/img/product-img-sm-9.jpg'%}" alt="Product Image">
-                                </div>
-
-                                <div class="ul-product-horizontal-txt">
-                                    <span class="ul-product-price">$99.00</span>
-                                    <h4 class="ul-product-title"><a href="/shop-details">Orange Airsuit</a></h4>
-                                    <h5 class="ul-product-category"><a href="/shop">Fashion Bag</a></h5>
-                                    <div class="ul-product-rating">
-                                        <span class="star"><i class="flaticon-star"></i></span>
-                                        <span class="star"><i class="flaticon-star"></i></span>
-                                        <span class="star"><i class="flaticon-star"></i></span>
-                                        <span class="star"><i class="flaticon-star"></i></span>
-                                        <span class="star"><i class="flaticon-star"></i></span>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- product card -->
-                        <div class="mix col best-selling">
-                            <div class="ul-product-horizontal">
-                                <div class="ul-product-horizontal-img">
-                                    <img src="{%static 'assets/img/product-img-sm-10.jpg'%}" alt="Product Image">
-                                </div>
-
-                                <div class="ul-product-horizontal-txt">
-                                    <span class="ul-product-price">$99.00</span>
-                                    <h4 class="ul-product-title"><a href="/shop-details">Orange Airsuit</a></h4>
-                                    <h5 class="ul-product-category"><a href="/shop">Fashion Bag</a></h5>
-                                    <div class="ul-product-rating">
-                                        <span class="star"><i class="flaticon-star"></i></span>
-                                        <span class="star"><i class="flaticon-star"></i></span>
-                                        <span class="star"><i class="flaticon-star"></i></span>
-                                        <span class="star"><i class="flaticon-star"></i></span>
-                                        <span class="star"><i class="flaticon-star"></i></span>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- product card -->
-                        <div class="mix col best-selling">
-                            <div class="ul-product-horizontal">
-                                <div class="ul-product-horizontal-img">
-                                    <img src="{%static 'assets/img/product-img-sm-11.jpg'%}" alt="Product Image">
-                                </div>
-
-                                <div class="ul-product-horizontal-txt">
-                                    <span class="ul-product-price">$99.00</span>
-                                    <h4 class="ul-product-title"><a href="/shop-details">Orange Airsuit</a></h4>
-                                    <h5 class="ul-product-category"><a href="/shop">Fashion Bag</a></h5>
-                                    <div class="ul-product-rating">
-                                        <span class="star"><i class="flaticon-star"></i></span>
-                                        <span class="star"><i class="flaticon-star"></i></span>
-                                        <span class="star"><i class="flaticon-star"></i></span>
-                                        <span class="star"><i class="flaticon-star"></i></span>
-                                        <span class="star"><i class="flaticon-star"></i></span>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- product card -->
-                        <div class="mix col on-selling">
-                            <div class="ul-product-horizontal">
-                                <div class="ul-product-horizontal-img">
-                                    <img src="{%static 'assets/img/product-img-sm-12.jpg'%}" alt="Product Image">
-                                </div>
-
-                                <div class="ul-product-horizontal-txt">
-                                    <span class="ul-product-price">$99.00</span>
-                                    <h4 class="ul-product-title"><a href="/shop-details">Orange Airsuit</a></h4>
-                                    <h5 class="ul-product-category"><a href="/shop">Fashion Bag</a></h5>
-                                    <div class="ul-product-rating">
-                                        <span class="star"><i class="flaticon-star"></i></span>
-                                        <span class="star"><i class="flaticon-star"></i></span>
-                                        <span class="star"><i class="flaticon-star"></i></span>
-                                        <span class="star"><i class="flaticon-star"></i></span>
-                                        <span class="star"><i class="flaticon-star"></i></span>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
+                        
                     </div>
                 </div>
             </section>
@@ -1110,9 +440,9 @@
         <div class="ul-container">
             <div class="ul-video">
                 <div>
-                    <img src="{%static 'assets/img/video-banner.jpg'%}" alt="Video Banner" class="ul-video-cover">
+                    <img src="https://img.freepik.com/free-photo/close-up-woman-front-clothing-pile_23-2150950851.jpg?uid=R189317073&ga=GA1.1.1725747204.1721378766&semt=ais_hybrid&w=740" alt="Video Banner" class="ul-video-cover">
                 </div>
-                <a href="https://youtu.be/cNOKQIw81SE?si=iwUyBvpTD3h8DpFK" data-fslightbox="video" class="ul-video-btn"><i class="flaticon-play-button-arrowhead"></i></a>
+                <a href="https://www.youtube.com/watch?v=1gTvEIpl8K0&ab_channel=IndraIbrahim" data-fslightbox="video" class="ul-video-btn"><i class="flaticon-play-button-arrowhead"></i></a>
             </div>
         </div>
         <!-- VIDEO SECTION END -->
@@ -1134,7 +464,7 @@
                                     </div>
 
                                     <div class="bottom">
-                                        <a href="/shop" class="ul-sub-banner-btn">Collection <i class="flaticon-up-right-arrow"></i></a>
+                                        <a href="/all" class="ul-sub-banner-btn">Collection <i class="flaticon-up-right-arrow"></i></a>
                                     </div>
                                 </div>
 
@@ -1155,7 +485,7 @@
                                     </div>
 
                                     <div class="bottom">
-                                        <a href="/shop" class="ul-sub-banner-btn">Collection <i class="flaticon-up-right-arrow"></i></a>
+                                        <a href="/all" class="ul-sub-banner-btn">Collection <i class="flaticon-up-right-arrow"></i></a>
                                     </div>
                                 </div>
 
@@ -1176,7 +506,7 @@
                                     </div>
 
                                     <div class="bottom">
-                                        <a href="/shop" class="ul-sub-banner-btn">Collection <i class="flaticon-up-right-arrow"></i></a>
+                                        <a href="/all" class="ul-sub-banner-btn">Collection <i class="flaticon-up-right-arrow"></i></a>
                                     </div>
                                 </div>
 
@@ -1225,22 +555,23 @@
                                 </div>
                             </div>
 
-                            <a href="/shop" class="ul-btn">View All Collection <i class="flaticon-up-right-arrow"></i></a>
+                            <a href="/all" class="ul-btn">View All Collection <i class="flaticon-up-right-arrow"></i></a>
                         </div>
 
                         <!-- produtcs slider -->
                         <div class="ul-flash-sale-slider swiper overflow-visible">
                             <div class="swiper-wrapper">
+                                {%for item in filteredProduct%}
                                 <!-- single product -->
                                 <div class="swiper-slide">
                                     <div class="ul-product">
                                         <div class="ul-product-heading">
-                                            <span class="ul-product-price">$99.00</span>
-                                            <span class="ul-product-discount-tag">25% Off</span>
+                                            <span class="ul-product-price">&#8377;{{item.price}}</span>
+                                            <span class="ul-product-discount-tag">{{item.discount}}% Off</span>
                                         </div>
 
                                         <div class="ul-product-img">
-                                            <img src="{%static 'assets/img/product-img-1.jpg'%}" alt="Product Image">
+                                            <img src="{{item.image1}}" style="height:250px;width:250px" alt="Product Image">
 
                                             <div class="ul-product-actions">
                                                 <button><i class="flaticon-shopping-bag"></i></button>
@@ -1250,111 +581,13 @@
                                         </div>
 
                                         <div class="ul-product-txt">
-                                            <h4 class="ul-product-title"><a href="/shop-details">Orange Airsuit</a></h4>
-                                            <h5 class="ul-product-category"><a href="/shop">Fashion Bag</a></h5>
+                                            <h4 class="ul-product-title"><a href="/product-details/{{item.name|slugify}}/{{item.id}}">{{item.name}}</a></h4>
+                                            <h5 class="ul-product-category"><a href="/{{item.maincategory.slug}}">{{item.maincategory.name}}</a></h5>
                                         </div>
                                     </div>
                                 </div>
-
-                                <!-- single product -->
-                                <div class="swiper-slide">
-                                    <div class="ul-product">
-                                        <div class="ul-product-heading">
-                                            <span class="ul-product-price">$99.00</span>
-                                            <span class="ul-product-discount-tag">25% Off</span>
-                                        </div>
-
-                                        <div class="ul-product-img">
-                                            <img src="{%static 'assets/img/product-img-2.jpg'%}" alt="Product Image">
-
-                                            <div class="ul-product-actions">
-                                                <button><i class="flaticon-shopping-bag"></i></button>
-                                                <a href="#"><i class="flaticon-hide"></i></a>
-                                                <button><i class="flaticon-heart"></i></button>
-                                            </div>
-                                        </div>
-
-                                        <div class="ul-product-txt">
-                                            <h4 class="ul-product-title"><a href="/shop-details">Orange Airsuit</a></h4>
-                                            <h5 class="ul-product-category"><a href="/shop">Fashion Bag</a></h5>
-                                        </div>
-                                    </div>
-                                </div>
-
-                                <!-- single product -->
-                                <div class="swiper-slide">
-                                    <div class="ul-product">
-                                        <div class="ul-product-heading">
-                                            <span class="ul-product-price">$99.00</span>
-                                            <span class="ul-product-discount-tag">25% Off</span>
-                                        </div>
-
-                                        <div class="ul-product-img">
-                                            <img src="{%static 'assets/img/product-img-3.jpg'%}" alt="Product Image">
-
-                                            <div class="ul-product-actions">
-                                                <button><i class="flaticon-shopping-bag"></i></button>
-                                                <a href="#"><i class="flaticon-hide"></i></a>
-                                                <button><i class="flaticon-heart"></i></button>
-                                            </div>
-                                        </div>
-
-                                        <div class="ul-product-txt">
-                                            <h4 class="ul-product-title"><a href="/shop-details">Orange Airsuit</a></h4>
-                                            <h5 class="ul-product-category"><a href="/shop">Fashion Bag</a></h5>
-                                        </div>
-                                    </div>
-                                </div>
-
-                                <!-- single product -->
-                                <div class="swiper-slide">
-                                    <div class="ul-product">
-                                        <div class="ul-product-heading">
-                                            <span class="ul-product-price">$99.00</span>
-                                            <span class="ul-product-discount-tag">25% Off</span>
-                                        </div>
-
-                                        <div class="ul-product-img">
-                                            <img src="{%static 'assets/img/product-img-4.jpg'%}" alt="Product Image">
-
-                                            <div class="ul-product-actions">
-                                                <button><i class="flaticon-shopping-bag"></i></button>
-                                                <a href="#"><i class="flaticon-hide"></i></a>
-                                                <button><i class="flaticon-heart"></i></button>
-                                            </div>
-                                        </div>
-
-                                        <div class="ul-product-txt">
-                                            <h4 class="ul-product-title"><a href="/shop-details">Orange Airsuit</a></h4>
-                                            <h5 class="ul-product-category"><a href="/shop">Fashion Bag</a></h5>
-                                        </div>
-                                    </div>
-                                </div>
-
-                                <!-- single product -->
-                                <div class="swiper-slide">
-                                    <div class="ul-product">
-                                        <div class="ul-product-heading">
-                                            <span class="ul-product-price">$99.00</span>
-                                            <span class="ul-product-discount-tag">25% Off</span>
-                                        </div>
-
-                                        <div class="ul-product-img">
-                                            <img src="{%static 'assets/img/product-img-5.jpg'%}" alt="Product Image">
-
-                                            <div class="ul-product-actions">
-                                                <button><i class="flaticon-shopping-bag"></i></button>
-                                                <a href="#"><i class="flaticon-hide"></i></a>
-                                                <button><i class="flaticon-heart"></i></button>
-                                            </div>
-                                        </div>
-
-                                        <div class="ul-product-txt">
-                                            <h4 class="ul-product-title"><a href="/shop-details">Orange Airsuit</a></h4>
-                                            <h5 class="ul-product-category"><a href="/shop">Fashion Bag</a></h5>
-                                        </div>
-                                    </div>
-                                </div>
+                                {%endfor%}
+                                
                             </div>
                         </div>
                     </div>
@@ -1557,15 +790,11 @@
                     <!-- blog grid -->
                     <div class="row ul-bs-row row-cols-md-3 row-cols-2 row-cols-xxs-1">
                         <!-- single blog -->
+                         {%for item in blogs%}
                         <div class="col">
                             <div class="ul-blog">
                                 <div class="ul-blog-img">
-                                    <img src="{%static 'assets/img/blog-1.jpg'%}" alt="Article Image">
-
-                                    <div class="date">
-                                        <span class="number">15</span>
-                                        <span class="txt">Dec</span>
-                                    </div>
+                                    <img src="{{item.image}}" alt="Image">
                                 </div>
 
                                 <div class="ul-blog-txt">
@@ -1574,74 +803,19 @@
                                         <div class="ul-blog-info">
                                             <span class="icon"><i class="flaticon-user-2"></i></span>
                                             <span class="text font-normal text-[14px] text-etGray">By Admin</span>
+                                            <span class="text font-normal text-[14px] text-etGray">on {{item.date}}</span>
                                         </div>
                                     </div>
 
-                                    <h3 class="ul-blog-title"><a href="blog-details.html">Cuticle Pushers & Trimmers</a></h3>
-                                    <p class="ul-blog-descr">There are many variations of passages of Lorem Ipsum available, but the majority have suffered alteration</p>
+                                    <h3 class="ul-blog-title"><a href="blog-details/{{item.slug}}">{{item.title}}</a></h3>
+                                    <p class="ul-blog-descr">{{item.meta_description}}</p>
 
-                                    <a href="blog-details.html" class="ul-blog-btn">Read More <span class="icon"><i class="flaticon-up-right-arrow"></i></span></a>
+                                    <a href="blog-details/{{item.slug}}" class="ul-blog-btn">Read More <span class="icon"><i class="flaticon-up-right-arrow"></i></span></a>
                                 </div>
                             </div>
                         </div>
-
-                        <!-- single blog -->
-                        <div class="col">
-                            <div class="ul-blog">
-                                <div class="ul-blog-img">
-                                    <img src="{%static 'assets/img/blog-2.jpg'%}" alt="Article Image">
-
-                                    <div class="date">
-                                        <span class="number">15</span>
-                                        <span class="txt">Dec</span>
-                                    </div>
-                                </div>
-
-                                <div class="ul-blog-txt">
-                                    <div class="ul-blog-infos flex gap-x-[30px] mb-[16px]">
-                                        <!-- single info -->
-                                        <div class="ul-blog-info">
-                                            <span class="icon"><i class="flaticon-user-2"></i></span>
-                                            <span class="text font-normal text-[14px] text-etGray">By Admin</span>
-                                        </div>
-                                    </div>
-
-                                    <h3 class="ul-blog-title"><a href="blog-details.html">Cuticle Pushers & Trimmers</a></h3>
-                                    <p class="ul-blog-descr">There are many variations of passages of Lorem Ipsum available, but the majority have suffered alteration</p>
-
-                                    <a href="blog-details.html" class="ul-blog-btn">Read More <span class="icon"><i class="flaticon-up-right-arrow"></i></span></a>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- single blog -->
-                        <div class="col">
-                            <div class="ul-blog">
-                                <div class="ul-blog-img">
-                                    <img src="{%static 'assets/img/blog-3.jpg'%}" alt="Article Image">
-
-                                    <div class="date">
-                                        <span class="number">15</span>
-                                        <span class="txt">Dec</span>
-                                    </div>
-                                </div>
-
-                                <div class="ul-blog-txt">
-                                    <div class="ul-blog-infos flex gap-x-[30px] mb-[16px]">
-                                        <!-- single info -->
-                                        <div class="ul-blog-info">
-                                            <span class="icon"><i class="flaticon-user-2"></i></span>
-                                            <span class="text font-normal text-[14px] text-etGray">By Admin</span>
-                                        </div>
-                                    </div>
-
-                                    <h3 class="ul-blog-title"><a href="blog-details.html">Cuticle Pushers & Trimmers</a></h3>
-                                    <p class="ul-blog-descr">There are many variations of passages of Lorem Ipsum available, but the majority have suffered alteration</p>
-
-                                    <a href="blog-details.html" class="ul-blog-btn">Read More <span class="icon"><i class="flaticon-up-right-arrow"></i></span></a>
-                                </div>
-                            </div>
-                        </div>
+                        {%endfor%}
+                        
                     </div>
                 </div>
             </section>
@@ -1653,69 +827,15 @@
         <div class="ul-gallery overflow-hidden mx-auto">
             <div class="ul-gallery-slider swiper">
                 <div class="swiper-wrapper">
+                    {%for item in gallery%}
                     <!-- single gallery item -->
                     <div class="ul-gallery-item swiper-slide">
-                        <img src="{%static 'assets/img/gallery-item-1.jpg'%}" alt="Gallery Image">
+                        <img src="{{item.image}}" alt="Gallery Image">
                         <div class="ul-gallery-item-btn-wrapper">
-                            <a href="{%static 'assets/img/gallery-item-1.jpg'%}" data-fslightbox="gallery"><i class="flaticon-instagram"></i></a>
+                            <a href="{{item.url}}" target="_blank"><i class="flaticon-instagram"></i></a>
                         </div>
                     </div>
-
-                    <!-- single gallery item -->
-                    <div class="ul-gallery-item swiper-slide">
-                        <img src="{%static 'assets/img/gallery-item-2.jpg'%}" alt="Gallery Image">
-                        <div class="ul-gallery-item-btn-wrapper">
-                            <a href="{%static 'assets/img/gallery-item-2.jpg'%}" data-fslightbox="gallery"><i class="flaticon-instagram"></i></a>
-                        </div>
-                    </div>
-
-                    <!-- single gallery item -->
-                    <div class="ul-gallery-item swiper-slide">
-                        <img src="{%static 'assets/img/gallery-item-3.jpg'%}" alt="Gallery Image">
-                        <div class="ul-gallery-item-btn-wrapper">
-                            <a href="{%static 'assets/img/gallery-item-3.jpg'%}" data-fslightbox="gallery"><i class="flaticon-instagram"></i></a>
-                        </div>
-                    </div>
-
-                    <!-- single gallery item -->
-                    <div class="ul-gallery-item swiper-slide">
-                        <img src="{%static 'assets/img/gallery-item-4.jpg'%}" alt="Gallery Image">
-                        <div class="ul-gallery-item-btn-wrapper">
-                            <a href="{%static 'assets/img/gallery-item-4.jpg'%}" data-fslightbox="gallery"><i class="flaticon-instagram"></i></a>
-                        </div>
-                    </div>
-
-                    <!-- single gallery item -->
-                    <div class="ul-gallery-item swiper-slide">
-                        <img src="{%static 'assets/img/gallery-item-5.jpg'%}" alt="Gallery Image">
-                        <div class="ul-gallery-item-btn-wrapper">
-                            <a href="{%static 'assets/img/gallery-item-5.jpg'%}" data-fslightbox="gallery"><i class="flaticon-instagram"></i></a>
-                        </div>
-                    </div>
-
-                    <!-- single gallery item -->
-                    <div class="ul-gallery-item swiper-slide">
-                        <img src="{%static 'assets/img/gallery-item-6.jpg'%}" alt="Gallery Image">
-                        <div class="ul-gallery-item-btn-wrapper">
-                            <a href="{%static 'assets/img/gallery-item-6.jpg'%}" data-fslightbox="gallery"><i class="flaticon-instagram"></i></a>
-                        </div>
-                    </div>
-
-                    <!-- single gallery item -->
-                    <div class="ul-gallery-item swiper-slide">
-                        <img src="{%static 'assets/img/gallery-item-1.jpg'%}" alt="Gallery Image">
-                        <div class="ul-gallery-item-btn-wrapper">
-                            <a href="{%static 'assets/img/gallery-1.html'%}" data-fslightbox="gallery"><i class="flaticon-instagram"></i></a>
-                        </div>
-                    </div>
-
-                    <!-- single gallery item -->
-                    <div class="ul-gallery-item swiper-slide">
-                        <img src="{%static 'assets/img/gallery-item-2.jpg'%}" alt="Gallery Image">
-                        <div class="ul-gallery-item-btn-wrapper">
-                            <a href="{%static 'assets/img/gallery-item-2.jpg'%}" data-fslightbox="gallery"><i class="flaticon-instagram"></i></a>
-                        </div>
-                    </div>
+                    {%endfor%}
                 </div>
             </div>
         </div>
@@ -1730,15 +850,14 @@
             <div class="ul-footer-top">
                 <!-- single links column -->
                 <div class="ul-footer-top-widget">
-                    <h3 class="ul-footer-top-widget-title">Brands</h3>
+                    <h3 class="ul-footer-top-widget-title">Maincategories</h3>
 
                     <div class="ul-footer-top-widget-links">
-                        <a href="#">Zara</a>
-                        <a href="#">Guess</a>
-                        <a href="#">Mango</a>
-                        <a href="#">LCWaikiki</a>
-                        <a href="#">Monda</a>
+                        {%for item in maincategories|slice:"5"%}
+                        <a href="/{{item.slug}}">{{item.name}}</a>
+                        {%endfor%}
                     </div>
+
                 </div>
 
                 <!-- single links column -->
@@ -1746,41 +865,37 @@
                     <h3 class="ul-footer-top-widget-title">Categories</h3>
 
                     <div class="ul-footer-top-widget-links">
-                        <a href="#">Watches</a>
-                        <a href="#">Watch Accessories</a>
-                        <a href="#">Clocks</a>
-                        <a href="#">Jewellery</a>
-                        <a href="#">Women’s Collection</a>
+                        {%for item in categories|slice:"5"%}
+                        <a href="/search/?query={{item.name}}">{{item.name}}</a>
+                        {%endfor%}
                     </div>
+
                 </div>
+                <!-- single links column -->
+                <div class="ul-footer-top-widget">
+                    <h3 class="ul-footer-top-widget-title">Brands</h3>
+
+                    <div class="ul-footer-top-widget-links">
+                        {%for item in brands|slice:"5"%}
+                        <a href="/search/?query={{item.name}}">{{item.name}}</a>
+                        {%endfor%}
+                    </div>
+
+                </div>
+
 
                 <!-- single links column -->
                 <div class="ul-footer-top-widget">
-                    <h3 class="ul-footer-top-widget-title">Accessories</h3>
+                    <h3 class="ul-footer-top-widget-title">Products</h3>
 
                     <div class="ul-footer-top-widget-links">
-                        <a href="#">Order Tracking</a>
-                        <a href="#">Terms & Conditions</a>
-                        <a href="#">Privacy Policy</a>
-                        <a href="#">Tutorials</a>
-                        <a href="#">FAQ</a>
+                        {%for item in filteredProduct|slice:"5"%}
+                        <a href="/product-details/{{item.name|slugify}}/{{item.id}}">{{item.name}}</a>
+                        {%endfor%}
                     </div>
                 </div>
 
-                <!-- single links column -->
-                <div class="ul-footer-top-widget">
-                    <h3 class="ul-footer-top-widget-title">Services</h3>
-
-                    <div class="ul-footer-top-widget-links">
-                        <a href="#">Sale</a>
-                        <a href="#">Quick Ship</a>
-                        <a href="#">New Designs</a>
-                        <a href="#">Protection Plan</a>
-                        <a href="#">Gift Cards</a>
-                    </div>
-                </div>
-
-                <!-- single links column -->
+                <!-- single links column --> 
                 <div class="ul-footer-top-widget">
                     <h3 class="ul-footer-top-widget-title">Policies</h3>
 
@@ -1803,54 +918,14 @@
                         <a href="/faq">FAQ</a>
                         <a href="#">Terms of Service</a>
                         <a href="#">Refund policy</a>
+                        <a href="https://romegamart.com/" target="_blank">Ro B2B Portal</a>
                     </div>
                 </div>
             </div>
 
-            <div class="ul-footer-middle">
-                <!-- single widget -->
-                <div class="ul-footer-middle-widget">
-                    <h3 class="ul-footer-middle-widget-title">Download Our Apps</h3>
-                    <div class="ul-footer-middle-widget-content">
-                        <div class="app-links">
-                            <a href="#"><img src="{%static 'assets/img/android.png'%}" alt="Play Store Link Image"></a>
-                            <a href="#"><img src="{%static 'assets/img/ios.png'%}" alt="App Store Link Image"></a>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- single widget -->
-                <div class="ul-footer-middle-widget">
-                    <h3 class="ul-footer-middle-widget-title">Follow us</h3>
-                    <div class="ul-footer-middle-widget-content">
-                        <div class="social-links">
-                            <a href="#"><i class="flaticon-facebook-app-symbol"></i></a>
-                            <a href="#"><i class="flaticon-twitter"></i></a>
-                            <a href="#"><i class="flaticon-linkedin-big-logo"></i></a>
-                            <a href="#"><i class="flaticon-youtube"></i></a>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- single widget -->
-                <div class="ul-footer-middle-widget">
-                    <h3 class="ul-footer-middle-widget-title">Need help? Call now!</h3>
-                    <div class="ul-footer-middle-widget-content">
-                        <div class="contact-nums">
-                            <a href="tel:1234567890">+91 98 8001 8588</a>, <a href="tel:1234567890">(+91 8877) 544 6550</a>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- single widget -->
-                <div class="ul-footer-middle-widget align-self-center">
-                    <a href="/"><img src="{%static 'assets/img/logo-white.svg'%}" alt="logo" class="logo"></a>
-                </div>
-            </div>
-
-            <div class="ul-footer-bottom">
-                <p class="copyright-txt">Copyright 2025 © <a href="https://temptics.com/" class="ul-footer-bottom-link">Temptics</a></p>
-                <img src="{%static 'assets/img/payment-methods.png'%}" alt="payment methods logos">
+            <div class=" text-center">
+                <p class="copyright-txt text-center text-light">Copyright @2025 By <a href="/" class="ul-footer-bottom-link" target="_blank">Jiva Mart</a> |  Design and Developed by  <a href="https://www.plumint.com/" class="ul-footer-bottom-link" target="_blank">Plumint</a></p>
+                
             </div>
         </div>
     </footer>

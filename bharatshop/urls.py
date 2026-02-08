@@ -9,17 +9,11 @@ urlpatterns = [
     path('admin/', admin.site.urls),
     path('',views.home_page),
     path('search/',views.search_product),
-    
-    
-    path('maincategory/<str:ops>/',views.category_by_maincategory),
-    path('category/<str:mcat>/<str:cat>/',views.subcategory_by_category),
-    path('product/<str:mcat>/<str:cat>/<str:scat>/',views.product_by_maincategory_category_subcategiry),
     path('men/',views.men_home_page),
     path('kid/',views.kid_home_page),
-    path('offers/<str:cat>/',views.offers_page),
     path('product/<str:cat>/',views.product_page),
     path('category/<str:cat>/',views.category_page),
-    path('product-details/<str:name>-<int:id>/',views.product_detail),
+    path('product-details/<str:name>/<int:id>/',views.product_detail),
     # path('dynamic-filter/',views.dynamic_filter),
     path('add-to-cart/',views.add_to_cart),
     path('get-cart-data/',views.get_cart_data),
@@ -30,12 +24,15 @@ urlpatterns = [
     path('compare/',views.compare_page),
     path('checkout/',views.checkout_page),
     path('blog/',views.blog_page),
-    path('blog-details/',views.blog_details_page),
+    path('blog-details/<str:ops>/',views.blog_details_page),
     
     path('about-us/',views.about_us),
     path('brands/',views.brand_page),
     path('contact/',views.contact_page),
     path('faq/',views.faq),
+
+    path('add-enquiry/',views.add_enquiry),
+
 
     #User Dashboard
     path('login/',views.login_page),
@@ -49,6 +46,9 @@ urlpatterns = [
     path('order-tracking/',views.order_tracking),
     path('payment-confirmation/',views.payment_confirmation),
     path('payment-failure/',views.payment_failure),
+    path('filter/',views.web_filter),
+    path('sitemap.xml/',views.sitemap_page),
+    path('robots.txt/',views.robots_txt),
 
     #Backend
     #Image Upload
@@ -85,11 +85,12 @@ urlpatterns = [
     path('update-subcategory/<int:id>/',backend.update_subcategory),
     path('delete-subcategory/<int:id>/',backend.delete_subcategory),
     
-    #Brand
+    #Brand bha123se
     path('brand/',backend.brand_page),
     path('add-brand/',backend.add_brand),
     path('update-brand/<int:id>/',backend.update_brand),
     path('delete-brand/<int:id>/',backend.delete_brand),
+    path('clear-session/',backend.clear_session),
     
     #Color
     path('color/',backend.color_page),
@@ -112,6 +113,20 @@ urlpatterns = [
     #updating offers
     path('update-product-offers/<int:id>/<str:ops>/',backend.update_product_offers),
 
+    #Enquiry
+    path('admin-enquiry/',backend.enquiry),
+    path('enquiry-details/<int:id>/',backend.enquiry_details),
+    
+    #Blog
+    path('admin-blog/',backend.admin_blog),
+    path('admin-add-blog/',backend.admin_add_blog),
+    path('admin-update-blog/<int:id>/',backend.admin_update_blog),
+    path('admin-delete-blog/<int:id>/',backend.admin_delete_blog),
+    
+    path('<str:ops>/',views.category_by_maincategory),
+    path('<str:mcat>/<str:cat>/',views.subcategory_by_category),
+    path('<str:mcat>/<str:cat>/<str:scat>/',views.product_by_maincategory_category_subcategiry),
+    
         
 ]+static(settings.MEDIA_URL,document_root=settings.MEDIA_ROOT)+static(settings.STATIC_URL,document_root=settings.STATIC_ROOT)
 
