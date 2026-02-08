@@ -17,4 +17,5 @@ admin.site.register((
     Wishlist,
     Slider,
     Gallery,
+    Enquiry
     ))

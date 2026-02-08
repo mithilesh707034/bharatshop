@@ -19,7 +19,7 @@
     <link rel="stylesheet" href="{%static 'assets/vendor/animate-wow/animate.min.css'%}">
     <!-- custom CSS -->
     <link rel="stylesheet" href="{%static 'assets/css/style.css'%}">
-    <link rel="icon" type="image/png" href="{%static 'assets/img/favicon.webp'%}">
+    <link rel="icon" type="image/png" href="https://image.indianstylehub.com/media/catalogue_logo/jivamart-removebg-preview.png">
     <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-Z5SEN03E30"></script>
 </head>
@@ -267,7 +267,58 @@
             </div>
         </div>
         <!-- BANNER SECTION END -->
+<style>
 
+
+/* ===== Mobile Fix ===== */
+@media (max-width: 768px) {
+    /* ===== Banner base ===== */
+.ul-banner {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+}
+
+.ul-banner-slide-img {
+    width: 100%;
+    height: 100vh; /* Desktop full screen */
+}
+
+.ul-banner-slide-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* IMPORTANT */
+    display: block;
+}
+    .ul-banner-slide-img {
+        height: 260px; /* 👈 mobile height (adjust if needed) */
+    }
+
+    .ul-banner-slide-img img {
+        object-fit: cover;
+    }
+
+    /* hide second image slider on mobile (optional but recommended) */
+    .ul-banner-img-slider-wrapper {
+        display: none;
+    }
+
+    /* button center align */
+    .ul-banner-slide-txt {
+        position: absolute;
+        bottom: 15px;
+        left: 50%;
+        transform: translateX(-50%);
+        text-align: center;
+    }
+
+    .ul-banner-slide-txt .ul-btn {
+        padding: 10px 18px;
+        font-size: 14px;
+    }
+}
+
+    </style>
 
         <!-- CATEGORY SECTION START -->
         <div class="ul-container">

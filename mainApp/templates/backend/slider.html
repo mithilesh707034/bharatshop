@@ -2,78 +2,787 @@
 {% load static %}
 {% block body %}
 
-<div class="w-100">
+<style>
+    :root {
+        --primary-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        --success-gradient: linear-gradient(135deg, #42e695 0%, #3bb2b8 100%);
+        --warning-gradient: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+    }
+    
+    .slider-container {
+        min-height: 80vh;
+    }
+    
+    .upload-card {
+        border: none;
+        border-radius: 16px;
+        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+        background: white;
+        overflow: hidden;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    
+    .upload-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 15px 50px rgba(0, 0, 0, 0.12);
+    }
+    
+    .upload-header {
+        background: var(--primary-gradient);
+        padding: 25px 30px;
+        border-radius: 16px 16px 0 0;
+    }
+    
+    .upload-header h4 {
+        color: white;
+        font-weight: 600;
+        margin: 0;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+    
+    .upload-header h4 i {
+        font-size: 24px;
+    }
+    
+    .upload-form {
+        padding: 30px;
+        background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+        border-radius: 12px;
+        margin: 20px;
+        border: 2px dashed #dee2e6;
+        transition: border-color 0.3s ease;
+    }
+    
+    .upload-form:hover {
+        border-color: #667eea;
+    }
+    
+    .form-group {
+        margin-bottom: 25px;
+    }
+    
+    .form-group label {
+        font-weight: 600;
+        color: #2d3748;
+        margin-bottom: 8px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+    
+    .form-group label i {
+        color: #667eea;
+    }
+    
+    .form-control {
+        border: 2px solid #e2e8f0;
+        border-radius: 12px;
+        padding: 12px 16px;
+        font-size: 15px;
+        transition: all 0.3s ease;
+        background: white;
+    }
+    
+    .form-control:focus {
+        border-color: #667eea;
+        box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        transform: translateY(-1px);
+    }
+    
+    .file-upload-wrapper {
+        position: relative;
+        overflow: hidden;
+    }
+    
+    .file-upload-input {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        opacity: 0;
+        cursor: pointer;
+    }
+    
+    .file-upload-label {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 25px;
+        border: 2px dashed #cbd5e0;
+        border-radius: 12px;
+        background: white;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        text-align: center;
+        min-height: 120px;
+    }
+    
+    .file-upload-label:hover {
+        border-color: #667eea;
+        background: #f8f9ff;
+    }
+    
+    .file-upload-label i {
+        font-size: 48px;
+        color: #667eea;
+        margin-bottom: 10px;
+    }
+    
+    .file-upload-text {
+        color: #718096;
+        font-size: 14px;
+    }
+    
+    .preview-container {
+        margin-top: 20px;
+        text-align: center;
+    }
+    
+    .image-preview {
+        max-width: 200px;
+        max-height: 150px;
+        border-radius: 8px;
+        display: none;
+        margin: 0 auto;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+    }
+    
+    .upload-btn {
+        background: var(--success-gradient);
+        border: none;
+        border-radius: 12px;
+        padding: 14px 30px;
+        font-weight: 600;
+        color: white;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        width: 100%;
+        transition: all 0.3s ease;
+        box-shadow: 0 4px 15px rgba(66, 230, 149, 0.3);
+    }
+    
+    .upload-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 20px rgba(66, 230, 149, 0.4);
+    }
+    
+    .upload-btn:active {
+        transform: translateY(0);
+    }
+    
+    .slider-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+        gap: 25px;
+        margin-top: 30px;
+    }
+    
+    .slider-item {
+        background: white;
+        border-radius: 16px;
+        overflow: hidden;
+        box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+        transition: all 0.3s ease;
+        position: relative;
+    }
+    
+    .slider-item:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+    }
+    
+    .slider-image {
+        width: 100%;
+        height: 150px;
+        object-fit: cover;
+        display: block;
+    }
+    
+    .slider-info {
+        padding: 15px;
+        background: white;
+    }
+    
+    .slider-link {
+        color: #667eea;
+        font-size: 14px;
+        font-weight: 500;
+        word-break: break-all;
+        margin-bottom: 10px;
+        display: block;
+    }
+    
+    .slider-actions {
+        display: flex;
+        gap: 10px;
+        justify-content: center;
+        padding: 15px;
+        background: #f8f9fa;
+        border-top: 1px solid #e9ecef;
+    }
+    
+    .action-btn {
+        padding: 8px 16px;
+        border-radius: 8px;
+        font-size: 13px;
+        font-weight: 500;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        transition: all 0.3s ease;
+        border: none;
+        cursor: pointer;
+    }
+    
+    .delete-btn {
+        background: linear-gradient(135deg, #ff6b6b 0%, #ff4757 100%);
+        color: white;
+    }
+    
+    .delete-btn:hover {
+        background: linear-gradient(135deg, #ff4757 0%, #ff3838 100%);
+        transform: scale(1.05);
+    }
+    
+    .preview-btn {
+        background: linear-gradient(135deg, #4ecdc4 0%, #44a08d 100%);
+        color: white;
+    }
+    
+    .preview-btn:hover {
+        background: linear-gradient(135deg, #44a08d 0%, #2d7969 100%);
+        transform: scale(1.05);
+    }
+    
+    .empty-state {
+        text-align: center;
+        padding: 60px 20px;
+        color: #718096;
+    }
+    
+    .empty-state i {
+        font-size: 64px;
+        color: #cbd5e0;
+        margin-bottom: 20px;
+    }
+    
+    .empty-state h5 {
+        color: #4a5568;
+        margin-bottom: 10px;
+    }
+    
+    .slider-count-badge {
+        background: var(--warning-gradient);
+        color: white;
+        padding: 4px 12px;
+        border-radius: 20px;
+        font-size: 12px;
+        font-weight: 600;
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+    }
+    
+    .section-title {
+        color: #2d3748;
+        font-weight: 600;
+        margin-bottom: 20px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+    
+    .section-title i {
+        color: #667eea;
+    }
+    
+    /* Loading animation */
+    .loading-spinner {
+        display: none;
+        width: 20px;
+        height: 20px;
+        border: 3px solid #f3f3f3;
+        border-top: 3px solid #667eea;
+        border-radius: 50%;
+        animation: spin 1s linear infinite;
+    }
+    
+    @keyframes spin {
+        0% { transform: rotate(0deg); }
+        100% { transform: rotate(360deg); }
+    }
+    
+    /* Success message */
+    .success-message {
+        display: none;
+        background: linear-gradient(135deg, #42e695 0%, #3bb2b8 100%);
+        color: white;
+        padding: 15px 20px;
+        border-radius: 12px;
+        margin: 20px 0;
+        animation: slideIn 0.3s ease;
+    }
+    
+    @keyframes slideIn {
+        from {
+            opacity: 0;
+            transform: translateY(-10px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+    
+    /* Responsive design */
+    @media (max-width: 768px) {
+        .slider-grid {
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: 15px;
+        }
+        
+        .upload-form {
+            margin: 10px;
+            padding: 20px;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+    }
+</style>
+
+<div class="slider-container">
     <div class="container-fluid">
-        <!-- Page Header -->
-        <div class="row">
-            <div class="col-xl-12">
-                <div class="card">
-                    <div class="card-body">
-                        <h4 class="card-title mb-4 text-center bg-light p-2">Upload Home Page Main Slider</h4>
-
-                        <!-- Upload Form -->
-                        <form method="post" enctype="multipart/form-data" class="bg-warning p-3 text-dark mb-3">
-                            {% csrf_token %}
-                            <div class="row">
-                                <!-- File Input -->
-                                <div class="col-lg-3 mb-3">
-                                    <label>Slider Image<span class="text-danger">*</span></label>
-                                    <input type="file" name="sliderImage" accept=".jpg, .png, .jpeg, .webp"
-                                        class="form-control" required>
-                                </div>
-
-                                
-                                <!-- Slider Value Input -->
-                                <div class="col-lg-3 mb-3">
-                                    <label>Link<span class="text-danger">*</span></label>
-                                    <input type="text" name="link" class="form-control"
-                                        placeholder="Enter Link" required>
-                                </div>
-
-                                <!-- Submit Button -->
-                                <div class="col-lg-3 mb-3 mt-4">
-                                    <button type="submit" class="btn btn-primary w-100">Upload</button>
+        <!-- Upload Card -->
+        <div class="row mb-5">
+            <div class="col-xl-8 mx-auto">
+                <div class="upload-card">
+                    <!-- Card Header -->
+                    <div class="upload-header">
+                        <h4>
+                            <i class="ri-slideshow-line"></i>
+                            Upload Homepage Slider
+                        </h4>
+                        <p class="text-white-50 mb-0 mt-2">Add eye-catching images to showcase your products and promotions</p>
+                    </div>
+                    
+                    <!-- Upload Form -->
+                    <div class="card-body p-4">
+                        <!-- Success Message (hidden by default) -->
+                        <div id="successMessage" class="success-message">
+                            <div class="d-flex align-items-center">
+                                <i class="ri-checkbox-circle-fill fs-4 me-3"></i>
+                                <div>
+                                    <h6 class="mb-0">Slider uploaded successfully!</h6>
+                                    <p class="mb-0 opacity-75">The image is now visible on your homepage slider.</p>
                                 </div>
                             </div>
+                        </div>
+                        
+                        <form method="post" enctype="multipart/form-data" id="sliderForm">
+                            {% csrf_token %}
+                            
+                            <!-- Image Upload -->
+                            <div class="form-group">
+                                <label for="sliderImage">
+                                    <i class="ri-image-line"></i>
+                                    Slider Image
+                                    <span class="text-danger">*</span>
+                                </label>
+                                <div class="file-upload-wrapper">
+                                    <input type="file" name="sliderImage" id="sliderImage" 
+                                           accept=".jpg,.png,.jpeg,.webp" class="file-upload-input" required>
+                                    <label for="sliderImage" class="file-upload-label">
+                                        <div>
+                                            <i class="ri-upload-cloud-2-line"></i>
+                                            <div class="file-upload-text">
+                                                <div>Click to upload or drag and drop</div>
+                                                <small class="text-muted">PNG, JPG, WEBP up to 5MB</small>
+                                            </div>
+                                        </div>
+                                    </label>
+                                </div>
+                                <!-- Image Preview -->
+                                <div class="preview-container">
+                                    <img id="imagePreview" class="image-preview" alt="Image Preview">
+                                </div>
+                            </div>
+                            
+                            <!-- Link Input -->
+                            <div class="form-group">
+                                <label for="link">
+                                    <i class="ri-link"></i>
+                                    Redirect Link
+                                    <span class="text-danger">*</span>
+                                </label>
+                                <input type="url" name="link" id="link" class="form-control" 
+                                       placeholder="https://example.com/product-page" required>
+                                <small class="text-muted">Enter the URL where users should be redirected when clicking the slider</small>
+                            </div>
+                            
+                            <!-- Submit Button -->
+                            <div class="form-group mt-4">
+                                <button type="submit" class="upload-btn" id="submitBtn">
+                                    <span id="btnText">Upload Slider</span>
+                                    <div class="loading-spinner" id="loadingSpinner"></div>
+                                </button>
+                            </div>
                         </form>
-
-                        <!-- Slider Items -->
-                        <div class="row border">
-                            <h4 class="text-center">Current Slider</h4>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Current Sliders -->
+        <div class="row">
+            <div class="col-xl-12">
+                <div class="upload-card">
+                    <div class="card-body p-4">
+                        <!-- Section Header -->
+                        <div class="d-flex justify-content-between align-items-center mb-4">
+                            <div>
+                                <h4 class="section-title">
+                                    <i class="ri-image-2-line"></i>
+                                    Current Sliders
+                                </h4>
+                                <p class="text-muted mb-0">Manage your homepage slider images</p>
+                            </div>
+                            <div class="slider-count-badge">
+                                <i class="ri-image-fill"></i>
+                                {{ slider|length }} Image{{ slider|length|pluralize }}
+                            </div>
+                        </div>
+                        
+                        <!-- Slider Grid -->
+                        {% if slider %}
+                        <div class="slider-grid">
                             {% for item in slider %}
                             {% if item.image %}
-                            <div class="col-lg-2 text-center mb-4">
-                                <!-- Slider Image -->
-                                <div class="position-relative">
-                                    <img src="{{ item.image }}" alt="Slider Image" class="img-fluid rounded lazy"
-                                        style="height: 50px; width: auto; object-fit: cover;">
-
-                                    <!-- Delete Button -->
-                                    <a href="#" onclick="confirmDelete({{ item.id }})"
-                                        class="btn btn-sm btn-danger position-absolute" style="top: 5px; right: 5px;">
-                                        &times;
-                                    </a>
+                            <div class="slider-item" data-id="{{ item.id }}">
+                                <!-- Image -->
+                                <img src="{{ item.image }}" alt="Slider {{ forloop.counter }}" 
+                                     class="slider-image lazy" loading="lazy">
+                                
+                                <!-- Info -->
+                                <div class="slider-info">
+                                    <div class="slider-link">
+                                        <i class="ri-external-link-line me-1"></i>
+                                        <a href="{{ item.link }}" target="_blank" class="text-decoration-none">
+                                            {{ item.link|truncatechars:30 }}
+                                        </a>
+                                    </div>
+                                    <small class="text-muted">
+                                        <i class="ri-calendar-line me-1"></i>
+                                        Added {{ item.date|date:"M d, Y" }}
+                                    </small>
+                                </div>
+                                
+                                <!-- Actions -->
+                                <div class="slider-actions">
+                                    <button type="button" class="action-btn preview-btn" 
+                                            onclick="previewImage('{{ item.image }}')">
+                                        <i class="ri-eye-line"></i>
+                                        Preview
+                                    </button>
+                                    <button type="button" class="action-btn delete-btn" 
+                                            onclick="confirmDelete({{ item.id }}, '{{ item.image|slice:"-20:" }}')">
+                                        <i class="ri-delete-bin-line"></i>
+                                        Delete
+                                    </button>
                                 </div>
                             </div>
                             {% endif %}
                             {% endfor %}
                         </div>
-
-                        <script>
-                            // Confirm delete function
-                            function confirmDelete(sliderId) {
-                                if (confirm("Are you sure you want to delete this item?")) {
-                                    // Redirect or perform AJAX to delete the slider item
-                                    window.location.href = `/delete-slider/${sliderId}`;
-                                }
-                            }
-                        </script>
-
+                        {% else %}
+                        <!-- Empty State -->
+                        <div class="empty-state">
+                            <i class="ri-image-line"></i>
+                            <h5>No Sliders Found</h5>
+                            <p class="mb-4">Upload your first slider image to get started</p>
+                            <button type="button" class="upload-btn" onclick="scrollToForm()" style="width: auto; padding: 10px 30px;">
+                                <i class="ri-upload-cloud-2-line"></i>
+                                Upload First Slider
+                            </button>
+                        </div>
+                        {% endif %}
                     </div>
                 </div>
             </div>
         </div>
     </div>
 </div>
+
+<!-- Image Preview Modal -->
+<div class="modal fade" id="imagePreviewModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Image Preview</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body text-center">
+                <img id="modalPreviewImage" src="" alt="Preview" class="img-fluid rounded" style="max-height: 70vh;">
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // DOM Elements
+    const sliderImageInput = document.getElementById('sliderImage');
+    const imagePreview = document.getElementById('imagePreview');
+    const linkInput = document.getElementById('link');
+    const sliderForm = document.getElementById('sliderForm');
+    const submitBtn = document.getElementById('submitBtn');
+    const btnText = document.getElementById('btnText');
+    const loadingSpinner = document.getElementById('loadingSpinner');
+    const successMessage = document.getElementById('successMessage');
+    
+    // Image Preview
+    sliderImageInput.addEventListener('change', function(e) {
+        const file = e.target.files[0];
+        if (file) {
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                imagePreview.src = e.target.result;
+                imagePreview.style.display = 'block';
+            }
+            reader.readAsDataURL(file);
+        }
+    });
+    
+    // Form Validation and Submission
+    sliderForm.addEventListener('submit', function(e) {
+        e.preventDefault();
+        
+        // Show loading state
+        btnText.style.display = 'none';
+        loadingSpinner.style.display = 'block';
+        submitBtn.disabled = true;
+        
+        // Validate image size (5MB limit)
+        const file = sliderImageInput.files[0];
+        if (file && file.size > 5 * 1024 * 1024) {
+            alert('Image size must be less than 5MB');
+            resetButtonState();
+            return;
+        }
+        
+        // Validate URL format
+        if (!isValidUrl(linkInput.value)) {
+            alert('Please enter a valid URL (starting with http:// or https://)');
+            resetButtonState();
+            return;
+        }
+        
+        // Submit form
+        const formData = new FormData(this);
+        
+        fetch(window.location.href, {
+            method: 'POST',
+            body: formData,
+            headers: {
+                'X-Requested-With': 'XMLHttpRequest'
+            }
+        })
+        .then(response => response.json())
+        .then(data => {
+            if (data.success) {
+                // Show success message
+                successMessage.style.display = 'block';
+                
+                // Reset form
+                sliderForm.reset();
+                imagePreview.style.display = 'none';
+                
+                // Reload page after 2 seconds
+                setTimeout(() => {
+                    window.location.reload();
+                }, 2000);
+            } else {
+                alert(data.error || 'An error occurred. Please try again.');
+            }
+        })
+        .catch(error => {
+            console.error('Error:', error);
+            alert('An error occurred. Please try again.');
+        })
+        .finally(() => {
+            resetButtonState();
+        });
+    });
+    
+    // Reset button state
+    function resetButtonState() {
+        btnText.style.display = 'block';
+        loadingSpinner.style.display = 'none';
+        submitBtn.disabled = false;
+    }
+    
+    // URL validation
+    function isValidUrl(string) {
+        try {
+            new URL(string);
+            return true;
+        } catch (_) {
+            return false;
+        }
+    }
+    
+    // Confirm delete function
+    function confirmDelete(sliderId, imageName) {
+        Swal.fire({
+            title: 'Delete Slider?',
+            text: `Are you sure you want to delete this slider image? This action cannot be undone.`,
+            icon: 'warning',
+            showCancelButton: true,
+            confirmButtonColor: '#ff4757',
+            cancelButtonColor: '#667eea',
+            confirmButtonText: 'Yes, delete it!',
+            cancelButtonText: 'Cancel',
+            reverseButtons: true,
+            backdrop: true,
+            allowOutsideClick: false
+        }).then((result) => {
+            if (result.isConfirmed) {
+                // Show loading
+                Swal.fire({
+                    title: 'Deleting...',
+                    text: 'Please wait',
+                    allowOutsideClick: false,
+                    didOpen: () => {
+                        Swal.showLoading();
+                    }
+                });
+                
+                // Delete the slider item
+                fetch(`/delete-slider/${sliderId}`, {
+                    method: 'DELETE',
+                    headers: {
+                        'X-CSRFToken': getCookie('csrftoken'),
+                        'Content-Type': 'application/json'
+                    }
+                })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success) {
+                        Swal.fire({
+                            title: 'Deleted!',
+                            text: 'Slider has been deleted successfully.',
+                            icon: 'success',
+                            confirmButtonColor: '#667eea'
+                        }).then(() => {
+                            window.location.reload();
+                        });
+                    } else {
+                        Swal.fire('Error!', data.error || 'Failed to delete slider.', 'error');
+                    }
+                })
+                .catch(error => {
+                    console.error('Error:', error);
+                    Swal.fire('Error!', 'Failed to delete slider. Please try again.', 'error');
+                });
+            }
+        });
+    }
+    
+    // Get CSRF token
+    function getCookie(name) {
+        let cookieValue = null;
+        if (document.cookie && document.cookie !== '') {
+            const cookies = document.cookie.split(';');
+            for (let i = 0; i < cookies.length; i++) {
+                const cookie = cookies[i].trim();
+                if (cookie.substring(0, name.length + 1) === (name + '=')) {
+                    cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
+                    break;
+                }
+            }
+        }
+        return cookieValue;
+    }
+    
+    // Preview image in modal
+    function previewImage(imageUrl) {
+        document.getElementById('modalPreviewImage').src = imageUrl;
+        const modal = new bootstrap.Modal(document.getElementById('imagePreviewModal'));
+        modal.show();
+    }
+    
+    // Scroll to form
+    function scrollToForm() {
+        document.querySelector('.upload-card').scrollIntoView({ 
+            behavior: 'smooth',
+            block: 'start'
+        });
+    }
+    
+    // Drag and drop functionality
+    const fileUploadLabel = document.querySelector('.file-upload-label');
+    
+    ['dragenter', 'dragover', 'dragleave', 'drop'].forEach(eventName => {
+        fileUploadLabel.addEventListener(eventName, preventDefaults, false);
+    });
+    
+    function preventDefaults(e) {
+        e.preventDefault();
+        e.stopPropagation();
+    }
+    
+    ['dragenter', 'dragover'].forEach(eventName => {
+        fileUploadLabel.addEventListener(eventName, highlight, false);
+    });
+    
+    ['dragleave', 'drop'].forEach(eventName => {
+        fileUploadLabel.addEventListener(eventName, unhighlight, false);
+    });
+    
+    function highlight() {
+        fileUploadLabel.style.borderColor = '#667eea';
+        fileUploadLabel.style.background = '#f8f9ff';
+    }
+    
+    function unhighlight() {
+        fileUploadLabel.style.borderColor = '#cbd5e0';
+        fileUploadLabel.style.background = 'white';
+    }
+    
+    fileUploadLabel.addEventListener('drop', handleDrop, false);
+    
+    function handleDrop(e) {
+        const dt = e.dataTransfer;
+        const files = dt.files;
+        sliderImageInput.files = files;
+        
+        // Trigger change event
+        const event = new Event('change');
+        sliderImageInput.dispatchEvent(event);
+    }
+    
+    // Lazy loading for images
+    document.addEventListener('DOMContentLoaded', function() {
+        const lazyImages = document.querySelectorAll('.lazy');
+        const imageObserver = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const img = entry.target;
+                    img.src = img.dataset.src || img.src;
+                    img.classList.remove('lazy');
+                    observer.unobserve(img);
+                }
+            });
+        });
+        
+        lazyImages.forEach(img => imageObserver.observe(img));
+    });
+</script>
+
+<!-- SweetAlert2 for better alerts -->
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 
 {% endblock %}

@@ -110,13 +110,9 @@ def admin_dashboard(Request):
       return HttpResponseForbidden("You don't have permission to access this page.")
   else:
     data=Product.objects.all().order_by('id').reverse()
-    offers=Supercategory.objects.all().order_by('id').reverse()
-    # prod=len(Product.objects.all())
-    # ord=len(Order.objects.all())
-    # sel=len(Seller.objects.all())
-    # pen=len(Product.objects.filter(verification="Pending"))
-    # act=len(Product.objects.filter(verification="Done"))
-    # oos = len(Product.objects.filter(qty__lt=1))
+    prod=Product.objects.count()
+    ord=Enquiry.objects.count()
+    
     paginator = Paginator(data, 100)  # Show 10 posts per page
     page_number = Request.GET.get('page')
     page_posts = paginator.get_page(page_number)
@@ -124,7 +120,7 @@ def admin_dashboard(Request):
     total_pages = paginator.num_pages
     page_range = range(max(current_page - 2, 1), min(current_page + 3, total_pages + 1))
     # return render(Request,'superadmin/index.html',{'page_posts':page_posts,'page_range': page_range,'prod':prod,'ord':ord,'sel':sel,'pen':pen,'act':act,'oos':oos})
-    return render(Request,'backend/index.html',{'page_posts':page_posts,'page_range': page_range,'offers':offers})
+    return render(Request,'backend/index.html',{'page_posts':page_posts,'page_range': page_range,'prod':prod,'ord':ord,})
 
 
 # Slider
@@ -1401,3 +1397,129 @@ def delete_gallery(Request,id):
        data.delete()
        return redirect('/gallery')
 
+
+from django.db.models import Count, Q
+from datetime import datetime, timedelta
+from django.utils import timezone
+import json
+from django.db.models.functions import TruncDate
+
+@csrf_exempt
+def enquiry_graph(request):
+    # Get date range from request or default to last 30 days
+    days = int(request.GET.get('days', 30))
+    end_date = timezone.now()
+    start_date = end_date - timedelta(days=days)
+    
+    print(f"Fetching data for {days} days: {start_date.date()} to {end_date.date()}")
+    
+    # Current period data - Use TruncDate to get date part only
+    current_data = Enquiry.objects.filter(
+        date__gte=start_date,
+        date__lte=end_date
+    ).annotate(
+        enquiry_date=TruncDate('date')
+    ).values('enquiry_date').annotate(count=Count('id')).order_by('enquiry_date')
+    
+    print(f"Current Data: {list(current_data)}")
+    print(f"Total enquiries in period: {current_data.count()}")
+    
+    # Get all enquiries in this period for debugging
+    all_enquiries = Enquiry.objects.filter(
+        date__gte=start_date,
+        date__lte=end_date
+    ).values('id', 'date', 'name', 'email')
+    print(f"All enquiries: {list(all_enquiries)}")
+    
+    # Previous period data for comparison
+    previous_start = start_date - timedelta(days=days)
+    previous_end = start_date - timedelta(days=1)
+    
+    previous_data = Enquiry.objects.filter(
+        date__gte=previous_start,
+        date__lte=previous_end
+    ).annotate(
+        enquiry_date=TruncDate('date')
+    ).values('enquiry_date').annotate(count=Count('id'))
+    
+    # Calculate totals for comparison
+    current_total = Enquiry.objects.filter(
+        date__gte=start_date,
+        date__lte=end_date
+    ).count()
+    
+    previous_total = Enquiry.objects.filter(
+        date__gte=previous_start,
+        date__lte=previous_end
+    ).count()
+    
+    print(f"Current total: {current_total}, Previous total: {previous_total}")
+    
+    # Calculate month-over-month change
+    if previous_total > 0:
+        mom_change = ((current_total - previous_total) / previous_total) * 100
+    else:
+        mom_change = 100 if current_total > 0 else 0
+    
+    # Prepare chart data - ensure we have entries for all dates in range
+    dates = []
+    counts = []
+    
+    # Create a dictionary of date:count for easy lookup
+    date_counts = {entry['enquiry_date'].strftime('%Y-%m-%d'): entry['count'] for entry in current_data}
+    
+    # Generate all dates in the range
+    for i in range(days + 1):
+        current_date = (start_date + timedelta(days=i)).date()
+        date_str = current_date.strftime('%Y-%m-%d')
+        dates.append(date_str)
+        counts.append(date_counts.get(date_str, 0))
+    
+    print(f"Dates array: {dates}")
+    print(f"Counts array: {counts}")
+    
+    # Today's enquiries (using timezone-aware comparison)
+    today_start = timezone.now().replace(hour=0, minute=0, second=0, microsecond=0)
+    today_end = today_start + timedelta(days=1)
+    
+    today_count = Enquiry.objects.filter(
+        date__gte=today_start,
+        date__lt=today_end
+    ).count()
+    
+    print(f"Today's enquiries: {today_count}")
+    
+    # Yesterday's enquiries
+    yesterday_start = today_start - timedelta(days=1)
+    yesterday_end = today_start
+    
+    yesterday_count = Enquiry.objects.filter(
+        date__gte=yesterday_start,
+        date__lt=yesterday_end
+    ).count()
+    
+    # Yesterday change
+    if yesterday_count > 0:
+        daily_change = ((today_count - yesterday_count) / yesterday_count) * 100
+    else:
+        daily_change = 100 if today_count > 0 else 0
+    
+    # Calculate average daily
+    avg_daily = round(current_total / days, 1) if days > 0 else 0
+    
+    response_data = {
+        'dates': dates,
+        'counts': counts,
+        'stats': {
+            'current_total': current_total,
+            'previous_total': previous_total,
+            'mom_change': round(mom_change, 1),
+            'today_count': today_count,
+            'daily_change': round(daily_change, 1),
+            'avg_daily': avg_daily
+        }
+    }
+    
+    print(f"Response data: {response_data}")
+    
+    return JsonResponse(response_data)

@@ -54,7 +54,9 @@ urlpatterns = [
     #Image Upload
     path('prduct-store/',backend.product_store),
     path('admin-login/',backend.admin_login),
+
     path('admin-dashboard/',backend.admin_dashboard),
+    path('enquiry_graph/',backend.enquiry_graph,name='enquiry_graph'),
 
 
     #Slider
